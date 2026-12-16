@@ -63,3 +63,7 @@
   .hero-chapter:not(:first-child){display:none}
   .journey-progress{display:none}
 }
+@media(min-width:721px){
+  .viewer-controls{top:18%;right:auto;bottom:auto;left:10%}
+  .stage-caption{top:10%;right:10%;bottom:auto}
+}
