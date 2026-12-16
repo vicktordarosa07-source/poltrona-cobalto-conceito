@@ -1,4 +1,4 @@
-:root{color-scheme:light;--paper:#f2f0e9;--paper-deep:#e6e3da;--ink:#171816;--muted:#686a64;--blue:#1745ee;--blue-dark:#102fb7;--acid:#e4f25b;--line:rgba(23,24,22,.18);--edge:clamp(20px,5.1vw,82px);--sans:"Helvetica Neue",Arial,sans-serif;--display:"Arial Nova","Helvetica Neue",Arial,sans-serif}
+:root{color-scheme:light;--paper:#f2f0e9;--ink:#171816;--muted:#686a64;--blue:#1745ee;--blue-dark:#102fb7;--acid:#e4f25b;--line:rgba(23,24,22,.18);--edge:clamp(20px,5.1vw,82px);--sans:"Helvetica Neue",Arial,sans-serif;--display:"Arial Nova","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:82px;overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
@@ -23,7 +23,7 @@ button:focus-visible,a:focus-visible,model-viewer:focus-visible{outline:3px soli
 .experience-layout{display:flex;flex-direction:column;gap:35px}
 .experience-copy{position:relative;min-width:0}
 .story-chapters{position:relative}
-.story-chapter{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 180px;grid-template-areas:"kicker kicker" "title title" "note photo" "bottom bottom";column-gap:24px;align-items:center;padding:35px 0 45px;border-bottom:1px solid var(--line)}
+.story-chapter{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"kicker" "title" "note" "bottom";align-items:center;padding:35px 0 45px;border-bottom:1px solid var(--line)}
 .story-chapter:last-child{border-bottom:0}
 .story-chapter .kicker{grid-area:kicker}
 .story-chapter h1,.story-chapter h2{grid-area:title;margin:0;font-family:var(--display);font-size:clamp(58px,7.5vw,116px);font-weight:500;line-height:.86;letter-spacing:-.09em}
@@ -31,18 +31,11 @@ button:focus-visible,a:focus-visible,model-viewer:focus-visible{outline:3px soli
 .story-chapter .kicker{display:flex;align-items:center;gap:10px;margin:0 0 25px;color:#565852;font-size:11px;letter-spacing:.015em}
 .kicker-line{display:inline-block;width:28px;height:1px;background:var(--blue)}
 .chapter-note{grid-area:note;max-width:330px;margin:22px 0 0;color:#555751;font-size:12px;line-height:1.7}
-.chapter-image{grid-area:photo;position:relative;width:180px;height:112px;overflow:hidden;margin:20px 0 0;background:var(--paper-deep)}
-.chapter-image img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
-.chapter-image figcaption{position:absolute;right:0;bottom:0;left:0;padding:18px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.45));color:white;font-size:8px}
-.chapter-image-profile img{object-position:center 72%;transform:scale(1.1)}
-.chapter-image-join img{object-position:59% 63%;transform:scale(1.75)}
-.chapter-image-blue img{object-position:74% 44%;transform:scale(1.8)}
-.chapter-image-base img{object-position:38% 76%;transform:scale(1.85)}
 .hero-bottom{grid-area:bottom;display:flex;align-items:end;justify-content:space-between;gap:20px;max-width:450px;margin-top:34px}
 .hero-bottom p{margin:0;color:#555751;font-size:12px;line-height:1.7}
 .scroll-cue{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#51534d;font-size:10px}
 .scroll-cue span{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--blue);font-size:16px}
-.story-chapter-contact{grid-template-areas:"kicker kicker" "title title" "note note" "cta cta" "meta meta";align-content:center}
+.story-chapter-contact{grid-template-areas:"kicker" "title" "note" "cta" "meta";align-content:center}
 .story-chapter-contact h2{grid-area:title;font-size:clamp(58px,7.3vw,108px)}
 .story-chapter-contact .chapter-note{grid-area:note}
 .contact-trigger{grid-area:cta;min-height:48px;width:max-content;margin-top:27px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:42px;border:1px solid var(--ink);border-radius:40px;background:var(--ink);color:var(--paper);font-size:11px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
@@ -57,6 +50,7 @@ button:focus-visible,a:focus-visible,model-viewer:focus-visible{outline:3px soli
 .chair-fallback,.chair-viewer{position:absolute;top:0;left:1%;width:102%;height:100%;transition:opacity .55s}
 .chair-fallback{left:0;width:100%;object-fit:contain;object-position:center}
 .chair-viewer{opacity:0;pointer-events:none;background:transparent;--poster-color:transparent}
+.chair-viewer::part(default-progress-bar){display:none}
 .hero-stage.model-ready .chair-fallback{opacity:0}
 .hero-stage.model-ready .chair-viewer{opacity:1;pointer-events:auto}
 .stage-index{position:absolute;z-index:4;top:10%;left:12%;display:flex;align-items:center;gap:12px;color:#666861;font-size:10px}
@@ -97,7 +91,6 @@ html.has-scroll-story .experience-footer{position:absolute;z-index:6;right:var(-
   html.has-scroll-story .story-chapter h1,html.has-scroll-story .story-chapter h2{font-size:clamp(66px,8vw,104px)}
   html.has-scroll-story .story-chapter-contact h2{font-size:clamp(58px,7vw,92px)}
   html.has-scroll-story .hero-stage{height:min(74svh,700px)}
-  .chapter-image{width:150px;height:98px}
 }
 
 @media(max-width:720px){
@@ -118,13 +111,11 @@ html.has-scroll-story .experience-footer{position:absolute;z-index:6;right:var(-
   .stage-caption{top:7%;right:8%;font-size:7px}
   .stage-caption strong{font-size:17px}
   .viewer-status{right:7%;bottom:4%;left:7%;font-size:8px;text-align:center}
-  .story-chapter{grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;padding:27px 0 35px}
+  .story-chapter{grid-template-columns:minmax(0,1fr);padding:27px 0 35px}
   .story-chapter .kicker{gap:8px;margin-bottom:18px;font-size:9px}
   .kicker-line{width:22px}
   .story-chapter h1,.story-chapter h2{font-size:clamp(46px,12.6vw,68px);line-height:.88}
   .chapter-note{max-width:100%;margin-top:17px;font-size:10px;line-height:1.55}
-  .chapter-image{width:112px;height:74px;margin-top:17px}
-  .chapter-image figcaption{padding:15px 5px 4px;font-size:7px}
   .hero-bottom{margin-top:26px;align-items:center}
   .hero-bottom p{font-size:10px}
   .scroll-cue{gap:6px;font-size:8px}
@@ -138,14 +129,12 @@ html.has-scroll-story .experience-footer{position:absolute;z-index:6;right:var(-
   html.has-scroll-story .experience-layout{height:100%;display:flex;flex-direction:column;gap:0;align-items:stretch}
   html.has-scroll-story .experience-copy{order:1;flex:0 0 31svh;width:100%;height:31svh;min-height:210px;max-height:270px}
   html.has-scroll-story .story-chapters{height:100%}
-  html.has-scroll-story .story-chapter{top:0;right:0;left:0;grid-template-columns:minmax(0,1fr) 94px;grid-template-areas:"kicker kicker" "title title" "note photo" "bottom bottom";column-gap:10px;align-items:center;transform:translate3d(0,12px,0)}
+  html.has-scroll-story .story-chapter{top:0;right:0;left:0;grid-template-columns:minmax(0,1fr);grid-template-areas:"kicker" "title" "note" "bottom";align-items:center;transform:translate3d(0,12px,0)}
   html.has-scroll-story .story-chapter.is-active{transform:translate3d(0,0,0)}
   html.has-scroll-story .story-chapter .kicker{margin-bottom:12px;font-size:8px}
   html.has-scroll-story .story-chapter h1,html.has-scroll-story .story-chapter h2{font-size:clamp(43px,11.7vw,64px);line-height:.86}
   html.has-scroll-story .story-chapter-contact h2{font-size:clamp(43px,11.3vw,62px)}
   html.has-scroll-story .chapter-note{max-width:230px;margin:11px 0 0;font-size:9px;line-height:1.45}
-  html.has-scroll-story .chapter-image{width:94px;height:62px;margin:10px 0 0}
-  html.has-scroll-story .chapter-image figcaption{font-size:6px}
   html.has-scroll-story .hero-bottom{margin-top:14px}
   html.has-scroll-story .hero-bottom p{font-size:9px}
   html.has-scroll-story .scroll-cue{font-size:7px}
