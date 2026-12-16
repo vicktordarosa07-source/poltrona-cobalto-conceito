@@ -6,8 +6,6 @@
   const viewer=document.querySelector("#chair-viewer");
   const status=document.querySelector("#viewer-status");
   const chapters=[...document.querySelectorAll("[data-chapter]")];
-  const readouts=[...document.querySelectorAll("[data-rotation-readout]")];
-  const stepReadout=document.querySelector("[data-step-readout]");
   const progressbar=document.querySelector(".experience-progress");
   const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
   let frame=0;
@@ -47,10 +45,8 @@
     setChapter(Math.min(chapters.length-1,Math.floor(progress*chapters.length)));
     if(degree!==shownDegree){
       shownDegree=degree;
-      readouts.forEach(readout=>readout.textContent=`${String(degree).padStart(3,"0")}°`);
       progressbar?.setAttribute("aria-valuenow",String(degree));
       progressbar?.setAttribute("aria-valuetext",`${degree} graus de 360`);
-      if(stepReadout)stepReadout.textContent=`${String(activeChapter+1).padStart(2,"0")} / ${String(chapters.length).padStart(2,"0")}`;
     }
   }
 
@@ -73,10 +69,8 @@
         chapter.inert=false;
       });
       chapters[0]?.classList.add("is-active");
-      readouts.forEach(readout=>readout.textContent="000°");
       progressbar?.setAttribute("aria-valuenow","0");
       progressbar?.setAttribute("aria-valuetext","Giro estático por preferência de movimento reduzido");
-      if(stepReadout)stepReadout.textContent=`01 / ${String(chapters.length).padStart(2,"0")}`;
       root.style.setProperty("--story-progress","0");
       return;
     }
