@@ -18,6 +18,8 @@ A página tem uma única seção narrativa, com seis capítulos de texto que apa
 
 O arquivo usa `EXT_meshopt_compression`; a configuração `meshoptDecoderLocation` habilita o decodificador exigido pelo `<model-viewer>`. O visualizador e o decodificador usam CDNs externos, portanto a experiência 3D requer conexão à internet. O Tripo não retornou o total de créditos efetivamente debitado; 15 é apenas o preço de referência publicado para uma geração H2.5.
 
+`website/assets/abajur-piso-minimalista.glb` foi gerado por texto no Tripo usando H2.5 sem textura e exportado em GLB. A cena aplica acabamento champanhe ao material sem textura no navegador. O brilho quente sobre o cenário é simulado por CSS; o modelo não emite luz física. O MCP não expôs o total efetivamente debitado; 15 créditos é o preço de referência publicado para uma geração H2.5.
+
 O rodapé atribui o modelo ao Tripo AI. Antes de usar o modelo numa campanha comercial, confira os termos de propriedade e uso da conta Tripo conectada.
 
 ## Imagens

@@ -4,6 +4,7 @@
   const track=document.querySelector("[data-experience-track]");
   const stage=document.querySelector(".hero-stage");
   const viewer=document.querySelector("#chair-viewer");
+  const lampViewer=document.querySelector("#lamp-viewer");
   const status=document.querySelector("#viewer-status");
   const chapters=[...document.querySelectorAll("[data-chapter]")];
   const progressbar=document.querySelector(".experience-progress");
@@ -84,6 +85,19 @@
     viewer.addEventListener("error",()=>setModelReady(false));
     if(config.modelPath)viewer.setAttribute("src",config.modelPath);
     else setModelReady(false);
+  }
+
+  if(lampViewer){
+    lampViewer.addEventListener("load",()=>{
+      for(const material of lampViewer.model?.materials||[]){
+        const finish=material.pbrMetallicRoughness;
+        finish.setBaseColorFactor("#c7b184");
+        finish.setMetallicFactor(.34);
+        finish.setRoughnessFactor(.38);
+      }
+      stage?.classList.add("lamp-ready");
+    });
+    lampViewer.addEventListener("error",()=>stage?.classList.remove("lamp-ready"));
   }
 
   applyMotionMode();
