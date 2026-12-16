@@ -1,76 +1,105 @@
 (()=>{
   const config=window.DOBRA_SITE||{};
+  const root=document.documentElement;
+  const track=document.querySelector("[data-experience-track]");
   const stage=document.querySelector(".hero-stage");
   const viewer=document.querySelector("#chair-viewer");
   const status=document.querySelector("#viewer-status");
-  const controls=document.querySelector(".viewer-controls");
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const chapters=[...document.querySelectorAll("[data-chapter]")];
+  const readouts=[...document.querySelectorAll("[data-rotation-readout]")];
+  const stepReadout=document.querySelector("[data-step-readout]");
+  const progressbar=document.querySelector(".experience-progress");
+  const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
+  let frame=0;
+  let activeChapter=-1;
+  let shownDegree=-1;
+
+  function orbitForViewport(reduced){
+    const distance=matchMedia("(max-width:720px)").matches?"152%":"112%";
+    return reduced?`180deg 72deg ${distance}`:`calc(180deg + env(window-scroll-y) * 360deg) 72deg ${distance}`;
+  }
 
   function setModelReady(ready){
     stage?.classList.toggle("model-ready",ready);
-    if(controls)controls.hidden=!ready;
     if(status)status.textContent=ready
-      ?"Arraste para girar. Use os controles para escolher um ângulo."
-      :"O modelo não carregou. A foto da peça continua disponível.";
+      ?"O ângulo acompanha o scroll. Arraste o modelo para explorar."
+      :"O modelo 3D não carregou. A foto da poltrona continua disponível.";
   }
+
+  function setChapter(index){
+    if(index===activeChapter)return;
+    activeChapter=index;
+    chapters.forEach((chapter,chapterIndex)=>{
+      const active=chapterIndex===index;
+      chapter.classList.toggle("is-active",active);
+      chapter.setAttribute("aria-hidden",String(!active));
+      chapter.inert=!active;
+    });
+  }
+
+  function updateJourney(){
+    frame=0;
+    if(!track||motionPreference.matches)return;
+    const travel=Math.max(1,track.offsetHeight-window.innerHeight);
+    const progress=Math.min(1,Math.max(0,-track.getBoundingClientRect().top/travel));
+    const degree=Math.round(progress*360);
+    root.style.setProperty("--story-progress",String(progress));
+    setChapter(Math.min(chapters.length-1,Math.floor(progress*chapters.length)));
+    if(degree!==shownDegree){
+      shownDegree=degree;
+      readouts.forEach(readout=>readout.textContent=`${String(degree).padStart(3,"0")}°`);
+      progressbar?.setAttribute("aria-valuenow",String(degree));
+      progressbar?.setAttribute("aria-valuetext",`${degree} graus de 360`);
+      if(stepReadout)stepReadout.textContent=`${String(activeChapter+1).padStart(2,"0")} / ${String(chapters.length).padStart(2,"0")}`;
+    }
+  }
+
+  function requestJourneyUpdate(){
+    if(frame||motionPreference.matches)return;
+    frame=requestAnimationFrame(updateJourney);
+  }
+
+  function applyMotionMode(){
+    const reduced=motionPreference.matches;
+    root.classList.toggle("has-scroll-story",!reduced);
+    if(viewer){
+      viewer.setAttribute("camera-orbit",orbitForViewport(reduced));
+    }
+    if(reduced){
+      activeChapter=-1;
+      chapters.forEach(chapter=>{
+        chapter.classList.remove("is-active");
+        chapter.setAttribute("aria-hidden","false");
+        chapter.inert=false;
+      });
+      chapters[0]?.classList.add("is-active");
+      readouts.forEach(readout=>readout.textContent="000°");
+      progressbar?.setAttribute("aria-valuenow","0");
+      progressbar?.setAttribute("aria-valuetext","Giro estático por preferência de movimento reduzido");
+      if(stepReadout)stepReadout.textContent=`01 / ${String(chapters.length).padStart(2,"0")}`;
+      root.style.setProperty("--story-progress","0");
+      return;
+    }
+    activeChapter=-1;
+    shownDegree=-1;
+    updateJourney();
+  }
+
   if(viewer){
     viewer.addEventListener("load",()=>setModelReady(true));
     viewer.addEventListener("error",()=>setModelReady(false));
     if(config.modelPath)viewer.setAttribute("src",config.modelPath);
     else setModelReady(false);
   }
-  document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>{
-    if(!viewer)return;
-    viewer.cameraOrbit=button.dataset.view;
-    document.querySelectorAll("[data-view]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
-  }));
 
-  const journey=document.querySelector(".hero");
-  const chapters=[...document.querySelectorAll("[data-chapter]")];
-  if(journey&&chapters.length&&!reduced){
-    let frame=0;
-    let activeChapter=-1;
-    const updateJourney=()=>{
-      frame=0;
-      const travel=Math.max(1,journey.offsetHeight-window.innerHeight);
-      const progress=Math.min(1,Math.max(0,-journey.getBoundingClientRect().top/travel));
-      const maxOffset=Math.min(150,window.innerHeight*.15);
-      journey.style.setProperty("--chair-scroll-y",`${Math.round(maxOffset*progress)}px`);
-      journey.style.setProperty("--journey-progress",String(progress));
-      const nextChapter=Math.min(chapters.length-1,Math.floor(progress*chapters.length));
-      if(nextChapter!==activeChapter){
-        activeChapter=nextChapter;
-        chapters.forEach((chapter,index)=>{
-          const active=index===activeChapter;
-          chapter.classList.toggle("is-active",active);
-          chapter.setAttribute("aria-hidden",String(!active));
-          chapter.inert=!active;
-        });
-      }
-    };
-    const requestJourneyUpdate=()=>{
-      if(frame)return;
-      frame=requestAnimationFrame(updateJourney);
-    };
-    window.addEventListener("scroll",requestJourneyUpdate,{passive:true});
-    window.addEventListener("resize",requestJourneyUpdate,{passive:true});
-    document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestJourneyUpdate();});
-    updateJourney();
-  }
-
-  const menuButton=document.querySelector(".menu-toggle");
-  const menu=document.querySelector("#main-nav");
-  menuButton?.addEventListener("click",()=>{
-    const open=menuButton.getAttribute("aria-expanded")==="true";
-    menuButton.setAttribute("aria-expanded",String(!open));
-    menuButton.setAttribute("aria-label",open?"Abrir menu":"Fechar menu");
-    menu?.classList.toggle("is-open",!open);
-  });
-  menu?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
-    menuButton?.setAttribute("aria-expanded","false");
-    menuButton?.setAttribute("aria-label","Abrir menu");
-    menu?.classList.remove("is-open");
-  }));
+  applyMotionMode();
+  motionPreference.addEventListener?.("change",applyMotionMode);
+  window.addEventListener("scroll",requestJourneyUpdate,{passive:true});
+  window.addEventListener("resize",()=>{
+    viewer?.setAttribute("camera-orbit",orbitForViewport(motionPreference.matches));
+    requestJourneyUpdate();
+  },{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestJourneyUpdate();});
 
   const dialog=document.querySelector("#contact-dialog");
   document.querySelectorAll("[data-contact]").forEach(button=>button.addEventListener("click",()=>{
@@ -83,11 +112,4 @@
     dialog?.showModal();
   }));
   document.querySelector("[data-dialog-close]")?.addEventListener("click",()=>dialog?.close());
-
-  if(!reduced&&"IntersectionObserver"in window){
-    const observer=new IntersectionObserver((entries,current)=>entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add("is-visible");current.unobserve(entry.target);}
-    }),{threshold:.12,rootMargin:"0px 0px -28px"});
-    document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));
-  }else document.querySelectorAll(".reveal").forEach(element=>element.classList.add("is-visible"));
 })();

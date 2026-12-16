@@ -10,7 +10,7 @@ Abra um terminal nesta pasta e execute `node preview.mjs`. Depois acesse `http:/
 
 ## Experiência de scroll
 
-A abertura funciona como uma cena presa ao viewport por cerca de duas alturas e meia de tela. Conforme a página rola, a poltrona desce gradualmente e os textos avançam entre a silhueta, a curva e a cor. O visitante continua podendo girar o modelo manualmente. `prefers-reduced-motion` mantém a primeira cena estática.
+A página tem uma única seção narrativa, com seis capítulos que aparecem conforme o visitante rola. O modelo Tripo fica na hero e completa um giro de 360° ligado ao progresso do scroll. A rolagem é nativa, sem hijacking; mouse, toque e teclado continuam disponíveis para inspecionar o modelo. Com `prefers-reduced-motion`, a rotação ligada ao scroll e o pin são removidos e os capítulos ficam em fluxo estático. O fundo contínuo da hero usa o mesmo tom claro atrás da poltrona e da tipografia. O recorte transparente é o fallback enquanto o modelo carrega.
 
 ## Modelo 3D
 

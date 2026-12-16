@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f2f0e9">
+  <meta name="theme-color" content="#e7e4dc">
   <meta name="robots" content="noindex,nofollow">
   <title>Dobra — Poltrona Cobalto 01</title>
-  <meta name="description" content="Uma poltrona azul de silhueta contínua. Explore a forma da Cobalto 01, estudo de produto da Dobra.">
+  <meta name="description" content="Um giro de 360° pela Poltrona Cobalto 01. Uma peça azul de silhueta contínua, apresentada em uma experiência guiada pelo scroll.">
   <link rel="canonical" href="https://poltrona-cobalto-conceito.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dobra — Poltrona Cobalto 01">
-  <meta property="og:description" content="Uma curva em azul cobalto. Veja a peça de perto.">
+  <meta property="og:description" content="Acompanhe o giro. Descubra a forma em azul cobalto.">
   <meta property="og:url" content="https://poltrona-cobalto-conceito.vercel.app/">
   <meta property="og:image" content="https://poltrona-cobalto-conceito.vercel.app/assets/poltrona-original.png">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/poltrona-original.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/poltrona-recorte.png" fetchpriority="high">
   <link rel="stylesheet" href="css/site.css">
   <script>self.ModelViewerElement=self.ModelViewerElement||{};self.ModelViewerElement.meshoptDecoderLocation="https://cdn.jsdelivr.net/npm/meshoptimizer/meshopt_decoder.js";</script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
@@ -23,96 +23,95 @@
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Dobra, início"><span class="brand-mark" aria-hidden="true">d</span><span>Dobra<span class="brand-no"> / 01</span></span></a>
-    <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
-      <a href="#forma">A forma</a><a href="#detalhes">Detalhes</a><a href="#explorar">Explorar</a>
-    </nav>
-    <a class="header-contact" href="#contato">Fale sobre a peça <span aria-hidden="true">↗</span></a>
-    <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span></button>
+    <div class="header-turn" aria-label="Progresso do giro"><span>Giro pelo scroll</span><strong data-rotation-readout>000°</strong></div>
+    <button class="header-contact" type="button" data-contact>Fale sobre a peça <span aria-hidden="true">↗</span></button>
   </header>
 
   <main id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-scene">
-      <div class="hero-copy" aria-label="Apresentação da poltrona">
-        <article class="hero-chapter is-active" data-chapter aria-hidden="false">
-          <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Uma peça em azul cobalto</p>
-          <h1 id="hero-title">O azul<br>tem <span>forma.</span></h1>
-          <div class="hero-bottom"><p>Poltrona Cobalto 01<br>Um estudo sobre linha, volume e presença.</p><a class="hero-link" href="#forma" aria-label="Descer e conhecer a forma"><span>Desça para conhecer</span><span class="arrow-down" aria-hidden="true">↓</span></a></div>
-        </article>
-        <article class="hero-chapter" data-chapter aria-hidden="true" inert>
-          <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> 01 — A silhueta</p>
-          <h2>Uma linha<br>em um só <span>gesto.</span></h2>
-          <p class="chapter-note">Encosto, assento e apoio percorrem uma curva contínua.</p>
-        </article>
-        <article class="hero-chapter" data-chapter aria-hidden="true" inert>
-          <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> 02 — O azul</p>
-          <h2>A cor<br>ganha <span>volume.</span></h2>
-          <p class="chapter-note">A superfície capta a luz de um jeito diferente em cada curva.</p>
-        </article>
-      </div>
-      <div class="hero-stage" aria-label="Palco interativo da poltrona">
-        <div class="stage-backdrop" aria-hidden="true"></div>
-        <div class="stage-index"><span>01</span><span>Vista de perfil</span></div>
-        <div class="chair-artwork">
-          <img class="chair-fallback" src="assets/poltrona-original.png" alt="Poltrona azul de perfil, com assento e encosto unidos por uma curva contínua.">
-          <model-viewer id="chair-viewer" class="chair-viewer" poster="assets/poltrona-original.png" alt="Modelo tridimensional da Poltrona Cobalto 01. Arraste para girar e use os controles de vista." loading="eager" reveal="auto" camera-controls touch-action="pan-y" shadow-intensity="0.85" exposure="1.05" camera-orbit="180deg 72deg auto" interaction-prompt="none" environment-image="neutral" tone-mapping="neutral"></model-viewer>
+    <section class="experience" id="inicio" aria-labelledby="hero-title">
+      <div class="experience-track" data-experience-track>
+        <div class="experience-pin">
+          <div class="experience-layout">
+            <div class="hero-stage" aria-label="Poltrona tridimensional que gira conforme a rolagem">
+              <div class="stage-backdrop" aria-hidden="true"></div>
+              <div class="stage-index"><span>360°</span><span>Uma volta, seis descobertas</span></div>
+              <div class="chair-artwork">
+                <img class="chair-fallback" src="assets/poltrona-recorte.png" alt="" aria-hidden="true">
+                <model-viewer id="chair-viewer" class="chair-viewer" poster="assets/poltrona-recorte.png" alt="Modelo tridimensional da Poltrona Cobalto 01. Seu ângulo acompanha a rolagem; use mouse ou toque para explorar." loading="eager" reveal="auto" camera-controls touch-action="pan-y" shadow-intensity="0.85" exposure="1.05" camera-orbit="180deg 72deg 112%" min-camera-orbit="auto auto 108%" interaction-prompt="none" environment-image="neutral" tone-mapping="neutral"></model-viewer>
+              </div>
+              <span class="stage-edge-note" aria-hidden="true">Role para girar · arraste para explorar</span>
+              <p class="viewer-status" id="viewer-status" aria-live="polite">A foto permanece disponível enquanto o modelo 3D carrega.</p>
+              <div class="stage-caption"><span>Rotação</span><strong data-rotation-readout>000°</strong></div>
+            </div>
+
+            <div class="experience-copy">
+              <div class="story-chapters" aria-label="Descobertas da poltrona">
+                <article class="story-chapter is-active" data-chapter>
+                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Uma peça em azul cobalto</p>
+                  <h1 id="hero-title">O azul<br>tem <em>forma.</em></h1>
+                  <div class="hero-bottom"><p>Poltrona Cobalto 01<br>Um estudo sobre linha, volume e presença.</p><span class="scroll-cue"><span aria-hidden="true">↓</span> Role para começar</span></div>
+                </article>
+
+                <article class="story-chapter" data-chapter>
+                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> 01 — A silhueta</p>
+                  <h2>Um gesto<br>em uma só <em>linha.</em></h2>
+                  <p class="chapter-note">Encosto, assento e apoio percorrem uma curva contínua.</p>
+                  <figure class="chapter-image chapter-image-profile"><img src="assets/poltrona-original.png" alt="Vista de perfil da poltrona azul, com encosto e assento unidos por uma curva." loading="lazy"><figcaption>O perfil conduz o olhar</figcaption></figure>
+                </article>
+
+                <article class="story-chapter" data-chapter>
+                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> 02 — O encontro</p>
+                  <h2>A curva<br>não perde o <em>fio.</em></h2>
+                  <p class="chapter-note">A transição entre encosto e assento mantém o movimento da forma.</p>
+                  <figure class="chapter-image chapter-image-join"><img src="assets/poltrona-original.png" alt="Detalhe da transição curva entre o encosto e o assento." loading="lazy"><figcaption>Assento e encosto</figcaption></figure>
+                </article>
+
+                <article class="story-chapter" data-chapter>
+                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> 03 — O azul</p>
+                  <h2>Uma cor que<br>ganha <em>presença.</em></h2>
+                  <p class="chapter-note">O cobalto se destaca contra o fundo claro e acompanha cada curva.</p>
+                  <figure class="chapter-image chapter-image-blue"><img src="assets/poltrona-original.png" alt="Detalhe da superfície azul no encosto da poltrona." loading="lazy"><figcaption>Azul cobalto</figcaption></figure>
+                </article>
+
+                <article class="story-chapter" data-chapter>
+                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> 04 — O vão</p>
+                  <h2>O espaço<br>também desenha a <em>peça.</em></h2>
+                  <p class="chapter-note">Sob o assento, a curva deixa um espaço aberto até o chão.</p>
+                  <figure class="chapter-image chapter-image-base"><img src="assets/poltrona-original.png" alt="Detalhe do espaço aberto sob o assento e da base da poltrona." loading="lazy"><figcaption>O vão sob o assento</figcaption></figure>
+                </article>
+
+                <article class="story-chapter story-chapter-contact" data-chapter>
+                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Dobra · objeto 01</p>
+                  <h2>O próximo passo<br>é uma <em>conversa.</em></h2>
+                  <p class="chapter-note">Quer saber mais sobre a Poltrona Cobalto 01?</p>
+                  <button class="contact-trigger" type="button" data-contact>Fale sobre a peça <span aria-hidden="true">↗</span></button>
+                  <div class="story-meta"><span>Nome conceitual provisório</span><span>Preço e dados técnicos a confirmar</span><span>Modelo 3D via Tripo AI</span></div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience-footer">
+            <span class="footer-scroll-label">Giro 360°</span>
+            <div class="experience-progress" role="progressbar" aria-label="Progresso da rotação da poltrona" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="0 graus">
+              <span class="experience-progress-fill"></span>
+            </div>
+            <span class="footer-step" data-step-readout>01 / 06</span>
+          </div>
         </div>
-        <span class="stage-edge-note" aria-hidden="true">Arraste para olhar ao redor</span>
-        <div class="viewer-controls" role="group" aria-label="Ângulo da poltrona" hidden>
-          <button type="button" data-view="180deg 72deg auto" aria-pressed="true">Perfil</button>
-          <button type="button" data-view="90deg 72deg auto" aria-pressed="false">Frente</button>
-          <button type="button" data-view="28deg 72deg auto" aria-pressed="false">3/4</button>
-        </div>
-        <p class="viewer-status" id="viewer-status" aria-live="polite">Vista pela foto. O modelo 3D será ativado quando estiver disponível.</p>
-        <span class="stage-caption" aria-hidden="true">Dobra / objeto 01</span>
       </div>
-      <a class="hero-scroll" href="#forma"><span></span> Continue descendo</a>
-      <div class="journey-progress" aria-hidden="true"><span class="journey-progress-fill"></span></div>
-      </div>
-    </section>
-
-    <section class="statement" id="forma" aria-labelledby="statement-title">
-      <div class="statement-meta"><span>01 — A silhueta</span><span>De um gesto, uma poltrona</span></div>
-      <div class="statement-copy reveal"><p class="kicker kicker-light">Observe o perfil</p><h2 id="statement-title">Uma linha<br>que encontra<br><em>um lugar.</em></h2></div>
-      <figure class="statement-image reveal"><img src="assets/poltrona-original.png" alt="Vista lateral da poltrona azul, mostrando o encontro curvo entre assento e encosto." loading="lazy"><figcaption><span>A curva segue sem interrupção</span><span>01 / 03</span></figcaption></figure>
-      <p class="statement-note">O olhar percorre o encosto, acompanha o assento e volta ao chão. A forma faz o caminho.</p>
-    </section>
-
-    <section class="details" id="detalhes" aria-labelledby="details-title">
-      <div class="details-heading reveal"><p class="kicker"><span class="kicker-line" aria-hidden="true"></span> 02 — De perto</p><h2 id="details-title">Cada curva<br>muda o <em>olhar.</em></h2><p>Detalhes observados na imagem da peça. Sem completar o que a foto não mostra.</p></div>
-      <div class="detail-grid">
-        <article class="detail-card detail-card-wide reveal">
-          <div class="detail-photo detail-photo-join"><img src="assets/poltrona-original.png" alt="Detalhe ampliado da curva onde o assento encontra o encosto." loading="lazy"></div>
-          <div class="detail-caption"><span class="detail-number">01</span><div><h3>O encontro</h3><p>Assento e encosto formam uma passagem contínua.</p></div><span class="detail-arrow" aria-hidden="true">↗</span></div>
-        </article>
-        <article class="detail-card reveal">
-          <div class="detail-photo detail-photo-back"><img src="assets/poltrona-original.png" alt="Detalhe ampliado da superfície azul no encosto da poltrona." loading="lazy"></div>
-          <div class="detail-caption"><span class="detail-number">02</span><div><h3>O azul</h3><p>Uma cor que conduz a composição.</p></div><span class="detail-arrow" aria-hidden="true">↗</span></div>
-        </article>
-        <article class="detail-card reveal">
-          <div class="detail-photo detail-photo-base"><img src="assets/poltrona-original.png" alt="Detalhe ampliado da base e do vão sob a poltrona." loading="lazy"></div>
-          <div class="detail-caption"><span class="detail-number">03</span><div><h3>O vão</h3><p>A curva deixa um espaço aberto sob o assento.</p></div><span class="detail-arrow" aria-hidden="true">↗</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="explore" id="explorar" aria-labelledby="explore-title">
-      <div class="explore-intro reveal"><p class="kicker kicker-light">03 — Em todos os ângulos</p><h2 id="explore-title">A forma<br>fica com <em>você.</em></h2><p id="explore-status">No palco inicial, gire o modelo com mouse, toque ou teclado. Aqui, a foto deixa a silhueta à vista por inteiro.</p></div>
-      <div class="explore-image reveal"><img src="assets/poltrona-recorte.png" alt="Poltrona azul recortada sobre fundo transparente, vista em três quartos." loading="lazy"><span class="explore-stamp">Poltrona<br>Cobalto 01</span></div>
-      <div class="explore-footer"><span>Uma peça para olhar sem pressa</span><a href="#contato">Fale sobre a peça <span aria-hidden="true">↗</span></a></div>
-    </section>
-
-    <section class="closing" id="contato" aria-labelledby="closing-title">
-      <div class="closing-image" aria-hidden="true"><img src="assets/poltrona-original.png" alt="" loading="lazy"></div>
-      <div class="closing-copy reveal"><p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Dobra · objeto 01</p><h2 id="closing-title">O próximo<br>passo é uma <em>conversa.</em></h2><p>Quer saber mais sobre a Poltrona Cobalto 01?</p><button class="contact-trigger" type="button" data-contact>Fale sobre a peça <span aria-hidden="true">↗</span></button></div>
-      <p class="closing-foot"><span>Nome conceitual provisório</span><span>Preço e dados técnicos a confirmar</span></p>
     </section>
   </main>
 
-  <footer class="site-footer"><a class="footer-brand" href="#inicio">Dobra <span>/ 01</span></a><p>Um estudo de produto · Modelo 3D via Tripo AI</p><a class="back-top" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a></footer>
-
-  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="dialog-close" aria-label="Fechar janela">×</button></form><p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Próximo passo</p><h2 id="dialog-title">Vamos falar<br>sobre o azul?</h2><p class="dialog-message" id="dialog-message">O WhatsApp ainda não foi conectado. Quando o número da marca estiver definido, este botão abre a conversa diretamente.</p><button class="dialog-done" type="button" data-dialog-close>Fechar <span aria-hidden="true">×</span></button></dialog>
+  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title">
+    <form method="dialog"><button class="dialog-close" aria-label="Fechar janela">×</button></form>
+    <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Próximo passo</p>
+    <h2 id="dialog-title">Vamos falar<br>sobre o azul?</h2>
+    <p class="dialog-message" id="dialog-message">O WhatsApp ainda não foi conectado. Quando o número da marca estiver definido, este botão abre a conversa diretamente.</p>
+    <button class="dialog-done" type="button" data-dialog-close>Fechar <span aria-hidden="true">×</span></button>
+  </dialog>
 </body>
 </html>
