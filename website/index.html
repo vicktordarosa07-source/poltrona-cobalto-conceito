@@ -143,30 +143,79 @@
       </div>
     </section>
 
-    <section class="lamp-epilogue" id="abajur" aria-labelledby="lamp-epilogue-prompt-title">
-      <div class="lamp-epilogue-bloom" aria-hidden="true"></div>
-      <div class="lamp-epilogue-copy">
-        <div class="lamp-epilogue-prompt" id="lamp-epilogue-prompt">
-          <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Uma última luz</p>
-          <h2 id="lamp-epilogue-prompt-title">Clique no<br><em>abajur.</em></h2>
+    <div class="lamp-gateway-sentinel" id="lamp-gateway-sentinel" aria-hidden="true"></div>
+
+    <section class="lamp-story-track" id="abajur" data-lamp-story-track hidden aria-label="Apresentação do abajur de piso" aria-hidden="true" inert>
+      <div class="lamp-story-pin">
+        <div class="lamp-story-content">
+          <div class="lamp-story-copy">
+            <div class="lamp-story-chapters" aria-label="Sobre o abajur">
+              <article class="lamp-story-chapter is-active" data-lamp-chapter>
+                <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Abajur de piso</p>
+                <h2 tabindex="-1">A luz também<br><em>desenha.</em></h2>
+                <p class="lamp-story-description">Uma cúpula clara, uma haste curva e uma base circular formam uma silhueta que se destaca mesmo antes de a luz acender.</p>
+                <p class="lamp-story-hint">Role para percorrer a forma.</p>
+              </article>
+              <article class="lamp-story-chapter" data-lamp-chapter>
+                <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Cúpula</p>
+                <h2>Um contorno<br>de luz <em>suave.</em></h2>
+                <p class="lamp-story-description">A cúpula arredondada concentra o olhar no topo e cria um perfil amplo, de borda curva.</p>
+              </article>
+              <article class="lamp-story-chapter" data-lamp-chapter>
+                <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Haste</p>
+                <h2>Uma curva<br>que conduz o <em>olhar.</em></h2>
+                <p class="lamp-story-description">A haste sobe a partir da base, muda de direção e encontra a cúpula em um gesto contínuo.</p>
+              </article>
+              <article class="lamp-story-chapter" data-lamp-chapter>
+                <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Base</p>
+                <h2>O desenho<br>encontra o <em>chão.</em></h2>
+                <p class="lamp-story-description">A base circular encerra a composição e deixa a silhueta visualmente ancorada ao piso.</p>
+              </article>
+              <article class="lamp-story-chapter lamp-story-chapter-contact" data-lamp-chapter>
+                <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Dobra</p>
+                <h2>Uma peça<br>para mudar a <em>cena.</em></h2>
+                <p class="lamp-story-description">A luz desta apresentação é simulada na página. Quer saber mais sobre o abajur?</p>
+                <button class="contact-trigger" type="button" data-contact data-product="abajur">Fale sobre o abajur <span aria-hidden="true">↗</span></button>
+              </article>
+            </div>
+          </div>
+
+          <div class="lamp-story-visual">
+            <div class="lamp-story-light" aria-hidden="true"></div>
+            <model-viewer id="lamp-story-viewer" class="lamp-story-viewer" src="assets/abajur-piso-minimalista-pbr.glb" alt="Modelo tridimensional do abajur de piso, com cúpula arredondada, haste curva e base circular." loading="lazy" reveal="auto" camera-controls touch-action="pan-y" orientation="0deg 0deg 0deg" camera-orbit="32deg 78deg 112%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="1" exposure="1.08" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
+            <span class="lamp-story-source" aria-hidden="true"></span>
+            <span class="lamp-story-halo" aria-hidden="true"></span>
+            <div class="lamp-story-controls">
+              <button class="lamp-story-light-toggle" id="lamp-story-light-toggle" type="button" aria-pressed="false">Acender a luz <span aria-hidden="true">↗</span></button>
+              <p class="viewer-status">Arraste para explorar o modelo 3D.</p>
+            </div>
+          </div>
         </div>
-        <article class="lamp-epilogue-story" id="lamp-epilogue-story" aria-hidden="true" inert>
-          <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Abajur de piso</p>
-          <h2 id="lamp-epilogue-title">A luz também<br><em>desenha.</em></h2>
-          <p class="lamp-epilogue-description">Da cúpula clara à base circular, a silhueta conduz o olhar e dá outra presença ao espaço. Um toque muda a luz; a forma continua no centro da cena.</p>
-          <p class="lamp-epilogue-note">Arraste o modelo para observar o abajur por outros ângulos.</p>
-        </article>
+        <div class="lamp-story-footer">
+          <div class="lamp-story-progress" role="progressbar" aria-label="Progresso da apresentação do abajur" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="lamp-story-progress-fill"></span>
+          </div>
+        </div>
       </div>
-      <div class="lamp-epilogue-object">
-        <model-viewer id="lamp-epilogue-viewer" class="lamp-epilogue-viewer" src="assets/abajur-piso-minimalista-pbr.glb" alt="Abajur de piso em 3D. Clique para acender a luz ou arraste para observar a forma de outros ângulos." loading="lazy" reveal="auto" touch-action="none" orientation="0deg 0deg 0deg" camera-orbit="32deg 78deg 112%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="1" exposure="1.08" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
-        <span class="lamp-epilogue-source" aria-hidden="true"></span>
-        <span class="lamp-epilogue-halo" aria-hidden="true"></span>
-        <button class="lamp-epilogue-hit" id="lamp-epilogue-hit" type="button" aria-label="Acender o abajur para revelar sua seção" aria-pressed="false" aria-describedby="lamp-epilogue-instructions" title="Clique no abajur para acender a luz"></button>
-        <p class="viewer-status" id="lamp-epilogue-instructions" aria-live="polite">Clique no abajur para acender a luz e revelar a história dele. Depois de aceso, clique novamente para alternar a luz; arraste para girar o modelo.</p>
-      </div>
-      <p class="lamp-epilogue-status viewer-status" id="lamp-epilogue-status" role="status" aria-live="polite">Fim da história da poltrona. O abajur está apagado.</p>
     </section>
   </main>
+
+  <div class="lamp-gateway" id="lamp-gateway" role="dialog" aria-modal="true" aria-labelledby="lamp-gateway-title" aria-hidden="true" inert>
+    <div class="lamp-gateway-light" aria-hidden="true"></div>
+    <div class="lamp-gateway-content">
+      <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Uma última luz</p>
+      <h2 id="lamp-gateway-title">Clique no<br><em>abajur.</em></h2>
+      <p class="lamp-gateway-note">Uma nova cena espera por você.</p>
+    </div>
+    <div class="lamp-gateway-object">
+      <model-viewer id="lamp-gateway-viewer" class="lamp-gateway-viewer" src="assets/abajur-piso-minimalista-pbr.glb" alt="Abajur de piso em 3D. Clique para entrar em sua apresentação." loading="eager" reveal="auto" touch-action="none" orientation="0deg 0deg 0deg" camera-orbit="32deg 78deg 112%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="1" exposure="1.08" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
+      <span class="lamp-gateway-source" aria-hidden="true"></span>
+      <span class="lamp-gateway-halo" aria-hidden="true"></span>
+      <button class="lamp-gateway-hit" id="lamp-gateway-hit" type="button" aria-label="Clique no abajur para acender a luz e abrir a apresentação" aria-describedby="lamp-gateway-instructions" title="Clique no abajur"></button>
+      <p class="viewer-status" id="lamp-gateway-instructions">Clique ou toque no abajur. Arraste para girá-lo; use as setas quando o botão estiver selecionado.</p>
+    </div>
+    <p class="viewer-status" id="lamp-gateway-status" role="status" aria-live="polite">Fim da apresentação da poltrona. Clique no abajur para continuar.</p>
+  </div>
 
   <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title">
     <form method="dialog"><button class="dialog-close" aria-label="Fechar janela">×</button></form>

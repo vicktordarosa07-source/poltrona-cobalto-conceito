@@ -12,12 +12,19 @@
   const lampLightToggle=document.querySelector("[data-lamp-toggle]");
   const lampInstructions=document.querySelector("#lamp-instructions");
   const lampLightStatus=document.querySelector("#lamp-light-status");
-  const lampEpilogue=document.querySelector("#abajur");
-  const lampEpilogueViewer=document.querySelector("#lamp-epilogue-viewer");
-  const lampEpilogueHit=document.querySelector("#lamp-epilogue-hit");
-  const lampEpiloguePrompt=document.querySelector("#lamp-epilogue-prompt");
-  const lampEpilogueStory=document.querySelector("#lamp-epilogue-story");
-  const lampEpilogueStatus=document.querySelector("#lamp-epilogue-status");
+  const lampGateway=document.querySelector("#lamp-gateway");
+  const lampGatewayViewer=document.querySelector("#lamp-gateway-viewer");
+  const lampGatewayHit=document.querySelector("#lamp-gateway-hit");
+  const lampGatewayStatus=document.querySelector("#lamp-gateway-status");
+  const lampGatewaySentinel=document.querySelector("#lamp-gateway-sentinel");
+  const lampStoryTrack=document.querySelector("[data-lamp-story-track]");
+  const lampStoryViewer=document.querySelector("#lamp-story-viewer");
+  const lampStoryToggle=document.querySelector("#lamp-story-light-toggle");
+  const lampStoryChapters=[...document.querySelectorAll("[data-lamp-chapter]")];
+  const lampStoryProgress=document.querySelector(".lamp-story-progress");
+  const main=document.querySelector("#conteudo");
+  const siteHeader=document.querySelector(".site-header");
+  const skipLink=document.querySelector(".skip-link");
   const themeColor=document.querySelector('meta[name="theme-color"]');
   const status=document.querySelector("#viewer-status");
   const chapters=[...document.querySelectorAll("[data-chapter]")];
@@ -31,9 +38,14 @@
   let lampClickSuppressed=false;
   let lampLightOn=false;
   let lampRotation={roll:0,pitch:0,yaw:0};
-  let epiloguePointer=null;
-  let epilogueClickSuppressed=false;
-  let epilogueRotation={pitch:0,yaw:0};
+  let gatewayPointer=null;
+  let gatewayClickSuppressed=false;
+  let gatewayRotation={pitch:0,yaw:0};
+  let lampStoryUnlocked=false;
+  let lampStoryEntering=false;
+  let lampStoryTarget=0;
+  let activeLampChapter=-1;
+  let shownLampProgress=-1;
 
   function orbitForViewport(reduced){
     const distance=matchMedia("(max-width:720px)").matches?"164%":"112%";
@@ -72,83 +84,155 @@
       :"Luz apagada.";
   }
 
-  function syncEpilogueTheme(){
-    const epilogueLit=lampEpilogue?.classList.contains("is-lit")||false;
-    root.classList.toggle("lamp-epilogue-lit",epilogueLit);
-    const epilogueDark=root.classList.contains("lamp-epilogue-visible")&&!epilogueLit;
-    themeColor?.setAttribute("content",epilogueDark?"#080a0e":"#e7e4dc");
+  function setGatewayActive(active){
+    if(!lampGateway||lampStoryUnlocked)return;
+    const visible=Boolean(active);
+    root.classList.toggle("lamp-gateway-active",visible);
+    document.body.classList.toggle("lamp-gateway-active",visible);
+    lampGateway.classList.toggle("is-active",visible);
+    lampGateway.setAttribute("aria-hidden",String(!visible));
+    lampGateway.inert=!visible;
+    if(main)main.inert=visible;
+    if(siteHeader)siteHeader.inert=visible;
+    if(skipLink)skipLink.inert=visible;
+    themeColor?.setAttribute("content",visible?"#080a0e":"#e7e4dc");
+    if(visible)lampGatewayHit?.focus({preventScroll:true});
   }
 
-  function setEpilogueLight(on){
-    if(!lampEpilogue)return;
+  function setLampStoryLight(on){
+    if(!lampStoryTrack)return;
     const isLit=Boolean(on);
-    const wasRevealed=lampEpilogue.classList.contains("is-revealed");
-    lampEpilogue.classList.toggle("is-lit",isLit);
-    lampEpilogue.classList.add("is-revealed");
-    lampEpilogue.setAttribute("aria-labelledby","lamp-epilogue-title");
-    lampEpiloguePrompt?.setAttribute("aria-hidden","true");
-    if(lampEpiloguePrompt)lampEpiloguePrompt.inert=true;
-    lampEpilogueStory?.setAttribute("aria-hidden","false");
-    if(lampEpilogueStory)lampEpilogueStory.inert=false;
-    lampEpilogueHit?.setAttribute("aria-pressed",String(isLit));
-    lampEpilogueHit?.setAttribute("aria-label",isLit
-      ?"Apagar a luz do abajur"
-      :"Acender a luz do abajur; a história do abajur continua aberta");
-    lampEpilogueHit?.setAttribute("title",isLit?"Apagar a luz do abajur":"Acender a luz do abajur");
-    if(lampEpilogueStatus)lampEpilogueStatus.textContent=isLit
-      ?"Abajur aceso. A luz revelou a seção dedicada à sua forma."
-      :wasRevealed
-        ?"Abajur apagado. A história continua aberta; clique para reacender."
-        :"Fim da história da poltrona. O abajur está apagado.";
-    syncEpilogueTheme();
+    lampStoryTrack.classList.toggle("is-lit",isLit);
+    root.classList.toggle("lamp-story-dark",!isLit);
+    lampStoryToggle?.setAttribute("aria-pressed",String(isLit));
+    lampStoryToggle?.setAttribute("aria-label",isLit?"Apagar a luz do abajur":"Acender a luz do abajur");
+    if(lampStoryToggle)lampStoryToggle.innerHTML=isLit
+      ?'Apagar luz <span aria-hidden="true">↘</span>'
+      :'Acender luz <span aria-hidden="true">↗</span>';
+    themeColor?.setAttribute("content",isLit?"#e7e4dc":"#080a0e");
   }
 
-  function rotateEpilogueLamp(yaw,pitch){
-    epilogueRotation.yaw=yaw;
-    epilogueRotation.pitch=pitch;
-    if(lampEpilogueViewer)lampEpilogueViewer.orientation=`0deg ${pitch}deg ${yaw}deg`;
+  function finishLampEntrance(){
+    if(!lampStoryEntering)return;
+    let attempts=0;
+    const waitForArrival=()=>{
+      if(!lampStoryEntering)return;
+      attempts+=1;
+      if(motionPreference.matches||Math.abs(window.scrollY-lampStoryTarget)<24||attempts>180){
+        lampGateway?.classList.add("is-exiting");
+        lampGateway?.setAttribute("aria-hidden","true");
+        if(lampGateway)lampGateway.inert=true;
+        window.setTimeout(()=>{
+          if(!lampStoryEntering)return;
+          lampStoryEntering=false;
+          if(lampGateway){
+            lampGateway.classList.remove("is-active","is-lit","is-entering","is-exiting");
+            lampGateway.setAttribute("aria-hidden","true");
+            lampGateway.inert=true;
+          }
+          lampGatewayViewer?.removeAttribute("src");
+          root.classList.remove("lamp-gateway-active");
+          document.body.classList.remove("lamp-gateway-active");
+          lampStoryTrack?.querySelector(".lamp-story-chapter h2")?.focus({preventScroll:true});
+        },750);
+        return;
+      }
+      requestAnimationFrame(waitForArrival);
+    };
+    requestAnimationFrame(waitForArrival);
   }
 
-  lampEpilogueHit?.addEventListener("pointerdown",event=>{
-    if(event.button!==0)return;
-    epiloguePointer={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,lastX:event.clientX,lastY:event.clientY,moved:false,rotation:{...epilogueRotation}};
-    lampEpilogueHit.setPointerCapture(event.pointerId);
-  });
-  lampEpilogueHit?.addEventListener("pointermove",event=>{
-    if(!epiloguePointer||event.pointerId!==epiloguePointer.pointerId)return;
-    const dx=event.clientX-epiloguePointer.startX;
-    const dy=event.clientY-epiloguePointer.startY;
-    if(Math.hypot(dx,dy)>5)epiloguePointer.moved=true;
-    epiloguePointer.lastX=event.clientX;
-    epiloguePointer.lastY=event.clientY;
-    if(epiloguePointer.moved)rotateEpilogueLamp(epiloguePointer.rotation.yaw+dx*.7,epiloguePointer.rotation.pitch+dy*.7);
-  });
-  function endEpiloguePointer(event){
-    if(!epiloguePointer||event.pointerId!==epiloguePointer.pointerId)return;
-    const moved=epiloguePointer.moved;
-    epiloguePointer=null;
-    if(moved){
-      epilogueClickSuppressed=true;
-      requestAnimationFrame(()=>{epilogueClickSuppressed=false;});
+  function enterLampStory(){
+    if(lampStoryUnlocked||!lampStoryTrack)return;
+    lampStoryUnlocked=true;
+    lampStoryEntering=true;
+    lampStoryTrack.hidden=false;
+    lampStoryTrack.setAttribute("aria-hidden","false");
+    lampStoryTrack.inert=false;
+    lampStoryTrack.classList.add("is-open");
+    root.classList.add("lamp-story-open");
+    document.body.classList.remove("lamp-gateway-active");
+    if(siteHeader)siteHeader.inert=false;
+    if(main)main.inert=false;
+    if(skipLink)skipLink.inert=false;
+    lampGateway?.classList.add("is-lit","is-entering");
+    if(lampGatewayStatus)lampGatewayStatus.textContent="A luz acendeu. A apresentação do abajur está abrindo.";
+    setLampStoryLight(true);
+    activeLampChapter=-1;
+    if(motionPreference.matches){
+      lampStoryChapters.forEach(chapter=>{
+        chapter.classList.add("is-active");
+        chapter.setAttribute("aria-hidden","false");
+        chapter.inert=false;
+      });
+    }
+    requestAnimationFrame(()=>{
+      lampStoryTarget=lampStoryTrack.getBoundingClientRect().top+window.scrollY;
+      window.scrollTo({top:lampStoryTarget,behavior:motionPreference.matches?"auto":"smooth"});
+      requestJourneyUpdate();
+      finishLampEntrance();
+    });
+  }
+
+  function rotateGatewayLamp(yaw,pitch){
+    gatewayRotation.yaw=yaw;
+    gatewayRotation.pitch=pitch;
+    if(lampGatewayViewer?.model){
+      const theta=((32+yaw)%360+360)%360;
+      const phi=Math.min(165,Math.max(15,78+pitch));
+      lampGatewayViewer.setAttribute("camera-orbit",`${theta}deg ${phi}deg 112%`);
     }
   }
-  lampEpilogueHit?.addEventListener("pointerup",endEpiloguePointer);
-  lampEpilogueHit?.addEventListener("pointercancel",endEpiloguePointer);
-  lampEpilogueHit?.addEventListener("click",()=>{
-    if(epilogueClickSuppressed){epilogueClickSuppressed=false;return;}
-    setEpilogueLight(!lampEpilogue?.classList.contains("is-lit"));
+
+  lampGatewayHit?.addEventListener("pointerdown",event=>{
+    if(event.button!==0)return;
+    gatewayPointer={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,moved:false,rotation:{...gatewayRotation}};
+    lampGatewayHit.setPointerCapture(event.pointerId);
   });
-  lampEpilogueHit?.addEventListener("keydown",event=>{
+  lampGatewayHit?.addEventListener("pointermove",event=>{
+    if(!gatewayPointer||event.pointerId!==gatewayPointer.pointerId)return;
+    const dx=event.clientX-gatewayPointer.startX;
+    const dy=event.clientY-gatewayPointer.startY;
+    if(Math.hypot(dx,dy)>5)gatewayPointer.moved=true;
+    if(gatewayPointer.moved)rotateGatewayLamp(gatewayPointer.rotation.yaw+dx*.7,gatewayPointer.rotation.pitch+dy*.7);
+  });
+  function endGatewayPointer(event){
+    if(!gatewayPointer||event.pointerId!==gatewayPointer.pointerId)return;
+    const moved=gatewayPointer.moved;
+    gatewayPointer=null;
+    if(moved){
+      gatewayClickSuppressed=true;
+      requestAnimationFrame(()=>{gatewayClickSuppressed=false;});
+    }
+  }
+  lampGatewayHit?.addEventListener("pointerup",endGatewayPointer);
+  lampGatewayHit?.addEventListener("pointercancel",endGatewayPointer);
+  lampGatewayHit?.addEventListener("click",()=>{
+    if(gatewayClickSuppressed){gatewayClickSuppressed=false;return;}
+    enterLampStory();
+  });
+  lampGatewayHit?.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "||event.key==="Spacebar"){
+      event.preventDefault();
+      enterLampStory();
+      return;
+    }
     if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key))return;
     event.preventDefault();
     const step=event.shiftKey?45:15;
-    let {yaw,pitch}=epilogueRotation;
+    let {yaw,pitch}=gatewayRotation;
     if(event.key==="ArrowLeft")yaw-=step;
     if(event.key==="ArrowRight")yaw+=step;
     if(event.key==="ArrowUp")pitch-=step;
     if(event.key==="ArrowDown")pitch+=step;
-    rotateEpilogueLamp(yaw,pitch);
+    rotateGatewayLamp(yaw,pitch);
   });
+  lampGateway?.addEventListener("keydown",event=>{
+    if(event.key!=="Tab"||!lampGateway.classList.contains("is-active")||lampGateway.classList.contains("is-entering"))return;
+    event.preventDefault();
+    lampGatewayHit?.focus();
+  });
+  lampStoryToggle?.addEventListener("click",()=>setLampStoryLight(!lampStoryTrack?.classList.contains("is-lit")));
 
   function lampCenter(){
     if(!stage||!lampObject)return null;
@@ -267,23 +351,54 @@
     });
   }
 
-  function updateJourney(){
-    frame=0;
-    if(!track||motionPreference.matches)return;
-    const travel=Math.max(1,track.offsetHeight-window.innerHeight);
-    const progress=Math.min(1,Math.max(0,-track.getBoundingClientRect().top/travel));
-    const degree=Math.round(progress*360);
-    root.style.setProperty("--story-progress",String(progress));
-    setChapter(Math.min(chapters.length-1,Math.floor(progress*chapters.length)));
-    if(degree!==shownDegree){
-      shownDegree=degree;
-      progressbar?.setAttribute("aria-valuenow",String(degree));
-      progressbar?.setAttribute("aria-valuetext",`${degree} graus de 360`);
+  function setLampChapter(index){
+    if(index===activeLampChapter)return;
+    activeLampChapter=index;
+    lampStoryChapters.forEach((chapter,chapterIndex)=>{
+      const active=chapterIndex===index;
+      chapter.classList.toggle("is-active",active);
+      chapter.setAttribute("aria-hidden",String(!active));
+      chapter.inert=!active;
+    });
+  }
+
+  function updateLampStory(){
+    if(!lampStoryUnlocked||!lampStoryTrack||motionPreference.matches)return;
+    const travel=Math.max(1,lampStoryTrack.offsetHeight-window.innerHeight);
+    const progress=Math.min(1,Math.max(0,-lampStoryTrack.getBoundingClientRect().top/travel));
+    const percent=Math.round(progress*100);
+    const chapterIndex=Math.min(lampStoryChapters.length-1,Math.floor(progress*lampStoryChapters.length));
+    root.style.setProperty("--lamp-story-progress",String(progress));
+    setLampChapter(chapterIndex);
+    if(percent!==shownLampProgress){
+      shownLampProgress=percent;
+      lampStoryProgress?.setAttribute("aria-valuenow",String(percent));
+    }
+    if(lampStoryViewer?.model){
+      const theta=Math.round((32+progress*360)*10)/10;
+      lampStoryViewer.setAttribute("camera-orbit",`${theta}deg 78deg 112%`);
     }
   }
 
+  function updateJourney(){
+    frame=0;
+    if(!motionPreference.matches&&track){
+      const travel=Math.max(1,track.offsetHeight-window.innerHeight);
+      const progress=Math.min(1,Math.max(0,-track.getBoundingClientRect().top/travel));
+      const degree=Math.round(progress*360);
+      root.style.setProperty("--story-progress",String(progress));
+      setChapter(Math.min(chapters.length-1,Math.floor(progress*chapters.length)));
+      if(degree!==shownDegree){
+        shownDegree=degree;
+        progressbar?.setAttribute("aria-valuenow",String(degree));
+        progressbar?.setAttribute("aria-valuetext",`${degree} graus de 360`);
+      }
+    }
+    updateLampStory();
+  }
+
   function requestJourneyUpdate(){
-    if(frame||motionPreference.matches)return;
+    if(frame)return;
     frame=requestAnimationFrame(updateJourney);
   }
 
@@ -304,6 +419,15 @@
       progressbar?.setAttribute("aria-valuenow","0");
       progressbar?.setAttribute("aria-valuetext","Giro estático por preferência de movimento reduzido");
       root.style.setProperty("--story-progress","0");
+      if(lampStoryUnlocked){
+        activeLampChapter=-1;
+        lampStoryChapters.forEach(chapter=>{
+          chapter.classList.add("is-active");
+          chapter.setAttribute("aria-hidden","false");
+          chapter.inert=false;
+        });
+        lampStoryProgress?.setAttribute("aria-valuenow","0");
+      }
       return;
     }
     activeChapter=-1;
@@ -343,29 +467,40 @@
     if(lampViewer.model)setLampReady(true);
   }
 
-  if(lampEpilogue&&lampEpilogueViewer){
-    lampEpilogueViewer.addEventListener("load",()=>lampEpilogue.classList.add("is-model-ready"));
-    lampEpilogueViewer.addEventListener("error",()=>{
-      lampEpilogue.classList.add("is-model-error");
-      if(lampEpilogueStatus)lampEpilogueStatus.textContent="O modelo do abajur não carregou. Recarregue a página para tentar novamente.";
+  if(lampGatewayViewer){
+    lampGatewayViewer.addEventListener("load",()=>{
+      lampGateway?.classList.add("is-model-ready");
+      rotateGatewayLamp(gatewayRotation.yaw,gatewayRotation.pitch);
     });
-    if(lampEpilogueViewer.model)lampEpilogue.classList.add("is-model-ready");
+    lampGatewayViewer.addEventListener("error",()=>{
+      lampGateway?.classList.add("is-model-error");
+      if(lampGatewayStatus)lampGatewayStatus.textContent="O modelo do abajur não carregou. Recarregue a página para tentar novamente.";
+    });
+    if(lampGatewayViewer.model)lampGateway?.classList.add("is-model-ready");
+  }
+
+  if(lampStoryViewer){
+    lampStoryViewer.addEventListener("load",()=>{
+      lampStoryTrack?.classList.add("is-model-ready");
+      requestJourneyUpdate();
+    });
+    lampStoryViewer.addEventListener("error",()=>lampStoryTrack?.classList.add("is-model-error"));
+    if(lampStoryViewer.model)lampStoryTrack?.classList.add("is-model-ready");
+  }
+
+  if(lampGatewaySentinel){
     if("IntersectionObserver" in window){
-      const epilogueObserver=new IntersectionObserver(entries=>{
-        const visible=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=.3);
-        root.classList.toggle("lamp-epilogue-visible",visible);
-        syncEpilogueTheme();
-      },{threshold:[0,.3,.6]});
-      epilogueObserver.observe(lampEpilogue);
+      const gatewayObserver=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting))setGatewayActive(true);
+      },{threshold:0});
+      gatewayObserver.observe(lampGatewaySentinel);
     }else{
-      const updateEpilogueVisibility=()=>{
-        const bounds=lampEpilogue.getBoundingClientRect();
-        const visible=bounds.top<innerHeight*.7&&bounds.bottom>innerHeight*.3;
-        root.classList.toggle("lamp-epilogue-visible",visible);
-        syncEpilogueTheme();
+      const checkGateway=()=>{
+        const bounds=lampGatewaySentinel.getBoundingClientRect();
+        if(bounds.top<innerHeight&&bounds.bottom>=0)setGatewayActive(true);
       };
-      window.addEventListener("scroll",updateEpilogueVisibility,{passive:true});
-      updateEpilogueVisibility();
+      window.addEventListener("scroll",checkGateway,{passive:true});
+      checkGateway();
     }
   }
 
@@ -381,13 +516,21 @@
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestJourneyUpdate();});
 
   const dialog=document.querySelector("#contact-dialog");
+  const dialogTitle=document.querySelector("#dialog-title");
+  const dialogMessage=document.querySelector("#dialog-message");
   document.querySelectorAll("[data-contact]").forEach(button=>button.addEventListener("click",()=>{
+    const product=button.dataset.product==="abajur"?"abajur":"Poltrona Cobalto 01";
     const phone=String(config.whatsappNumber||"").replace(/\D/g,"");
     if(phone.length>=10){
-      const message=encodeURIComponent(config.whatsappMessage||"Olá! Quero saber mais sobre a Poltrona Cobalto 01.");
+      const defaultMessage=product==="abajur"?"Olá! Quero saber mais sobre o abajur de piso.":"Olá! Quero saber mais sobre a Poltrona Cobalto 01.";
+      const message=encodeURIComponent(config.whatsappMessage||defaultMessage);
       window.open("https://wa.me/"+phone+"?text="+message,"_blank","noopener,noreferrer");
       return;
     }
+    if(dialogTitle)dialogTitle.textContent=product==="abajur"?"Vamos falar sobre o abajur?":"Vamos falar sobre o azul?";
+    if(dialogMessage)dialogMessage.textContent=product==="abajur"
+      ?"O WhatsApp ainda não foi conectado. Quando o número da marca estiver definido, este botão abre a conversa sobre o abajur."
+      :"O WhatsApp ainda não foi conectado. Quando o número da marca estiver definido, este botão abre a conversa diretamente.";
     dialog?.showModal();
   }));
   document.querySelector("[data-dialog-close]")?.addEventListener("click",()=>dialog?.close());
