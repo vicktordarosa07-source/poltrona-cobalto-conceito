@@ -65,21 +65,24 @@
                 <ellipse cx="91" cy="474" rx="47" ry="8" fill="url(#floor-lamp-metal)"/>
                 <path d="M91 467 C90 384 92 278 90 145" fill="none" stroke="url(#floor-lamp-metal)" stroke-width="8" stroke-linecap="round"/>
                 <path d="M90 151 L90 134" fill="none" stroke="url(#floor-lamp-metal)" stroke-width="7" stroke-linecap="round"/>
-                <ellipse cx="90" cy="150" rx="43" ry="19" fill="url(#floor-lamp-bulb)" filter="url(#floor-lamp-soft-glow)"/>
-                <ellipse cx="90" cy="143" rx="26" ry="8" fill="#fff4d1" opacity=".84"/>
+                <ellipse class="scene-lamp-bulb-glow" cx="90" cy="150" rx="43" ry="19" fill="url(#floor-lamp-bulb)" filter="url(#floor-lamp-soft-glow)"/>
+                <ellipse class="scene-lamp-bulb" cx="90" cy="143" rx="26" ry="8" fill="#8e7650" opacity=".54"/>
                 <path d="M27 136 C31 79 59 43 90 37 C121 43 149 79 153 136 C117 150 63 150 27 136Z" fill="url(#floor-lamp-shade)" stroke="#a48f6b" stroke-opacity=".48" stroke-width="2"/>
                 <path d="M29 136 C67 151 113 151 151 136" fill="none" stroke="#fff7df" stroke-opacity=".94" stroke-width="5"/>
                 <path d="M52 100 C60 69 74 52 90 47" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="3" stroke-linecap="round"/>
               </svg>
-              <model-viewer id="lamp-viewer" class="lamp-viewer" src="assets/abajur-piso-minimalista.glb" alt="" loading="eager" reveal="auto" orientation="0deg 0deg 0deg" camera-orbit="28deg 74deg 118%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="0.7" exposure="1.12" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
+              <model-viewer id="lamp-viewer" class="lamp-viewer" src="assets/abajur-piso-minimalista-pbr.glb" alt="" loading="eager" reveal="auto" orientation="0deg 0deg 0deg" camera-orbit="38deg 82deg 118%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="1" exposure="1.08" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
+              <span class="lamp-source-glow" aria-hidden="true"></span>
               </div>
-              <button class="lamp-hit-target" id="lamp-hit-target" type="button" aria-label="Abajur 3D. Arraste para mover. Use Girar para inclinar e rodar." aria-describedby="lamp-instructions" title="Arraste para mover o abajur"></button>
+              <button class="lamp-hit-target" id="lamp-hit-target" type="button" aria-label="Abajur 3D; clique para ligar ou apagar a luz. Arraste para mover." aria-pressed="false" aria-describedby="lamp-instructions lamp-light-status" title="Clique para acender ou apagar. Arraste para mover o abajur."></button>
               <div class="lamp-controls" role="group" aria-label="Controles do abajur">
                 <button type="button" class="lamp-control is-active" data-lamp-mode="move" aria-pressed="true">Mover</button>
                 <button type="button" class="lamp-control" data-lamp-mode="rotate" aria-pressed="false">Girar</button>
+                <button type="button" class="lamp-control lamp-light-toggle" data-lamp-toggle aria-pressed="false" aria-label="Ligar a luz do abajur" title="Ligar ou apagar a luz">Luz</button>
                 <button type="button" class="lamp-control lamp-reset" data-lamp-reset aria-label="Restaurar posição e rotação do abajur" title="Restaurar">↺</button>
               </div>
-              <p class="viewer-status" id="lamp-instructions" aria-live="polite">No modo Mover, arraste o abajur. No modo Girar, arraste na horizontal para girar e na vertical para incliná-lo, inclusive de ponta-cabeça. As setas do teclado também movem ou giram o abajur; use Shift para passos maiores.</p>
+              <p class="viewer-status" id="lamp-instructions" aria-live="polite">Clique no abajur para acender ou apagar a luz. No modo Mover, arraste para reposicionar. No modo Girar, arraste na horizontal para girar e na vertical para incliná-lo, inclusive de ponta-cabeça. As setas do teclado também movem ou giram o abajur; use Shift para passos maiores.</p>
+              <p class="viewer-status" id="lamp-light-status" role="status" aria-live="polite">Luz apagada.</p>
               <div class="chair-artwork">
                 <img class="chair-fallback" src="assets/poltrona-recorte.png" alt="" aria-hidden="true">
                 <model-viewer id="chair-viewer" class="chair-viewer" poster="assets/poltrona-recorte.png" alt="Modelo tridimensional da Poltrona Cobalto 01. Seu ângulo acompanha a rolagem; use mouse ou toque para explorar." loading="eager" reveal="auto" camera-controls touch-action="pan-y" shadow-intensity="0.85" exposure="1.05" camera-orbit="180deg 72deg 112%" min-camera-orbit="auto auto 108%" interaction-prompt="none" environment-image="neutral" tone-mapping="neutral"></model-viewer>

@@ -9,7 +9,9 @@
   const lampHitTarget=document.querySelector("#lamp-hit-target");
   const lampModeButtons=[...document.querySelectorAll("[data-lamp-mode]")];
   const lampReset=document.querySelector("[data-lamp-reset]");
+  const lampLightToggle=document.querySelector("[data-lamp-toggle]");
   const lampInstructions=document.querySelector("#lamp-instructions");
+  const lampLightStatus=document.querySelector("#lamp-light-status");
   const status=document.querySelector("#viewer-status");
   const chapters=[...document.querySelectorAll("[data-chapter]")];
   const progressbar=document.querySelector(".experience-progress");
@@ -19,10 +21,12 @@
   let shownDegree=-1;
   let lampMode="move";
   let lampDrag=null;
+  let lampClickSuppressed=false;
+  let lampLightOn=false;
   let lampRotation={roll:0,pitch:0,yaw:0};
 
   function orbitForViewport(reduced){
-    const distance=matchMedia("(max-width:720px)").matches?"152%":"112%";
+    const distance=matchMedia("(max-width:720px)").matches?"164%":"112%";
     return reduced?`180deg 72deg ${distance}`:`calc(180deg + env(window-scroll-y) * 360deg) 72deg ${distance}`;
   }
 
@@ -45,6 +49,19 @@
       :"Modo Girar: arraste na horizontal para girar 360° e na vertical para incliná-lo, inclusive de ponta-cabeça. As setas giram em passos; Shift aumenta o passo.";
   }
 
+  function setLampLight(on){
+    lampLightOn=Boolean(on);
+    stage?.classList.toggle("lamp-light-on",lampLightOn);
+    lampHitTarget?.setAttribute("aria-pressed",String(lampLightOn));
+    lampLightToggle?.classList.toggle("is-active",lampLightOn);
+    lampLightToggle?.setAttribute("aria-pressed",String(lampLightOn));
+    lampLightToggle?.setAttribute("aria-label",`${lampLightOn?"Apagar":"Ligar"} a luz do abajur`);
+    lampLightToggle?.setAttribute("title",lampLightOn?"Apagar a luz":"Acender a luz");
+    if(lampLightStatus)lampLightStatus.textContent=lampLightOn
+      ?"Luz acesa. Um brilho quente acompanha o abajur e alcança a cena."
+      :"Luz apagada.";
+  }
+
   function lampCenter(){
     if(!stage||!lampObject)return null;
     const bounds=stage.getBoundingClientRect();
@@ -57,8 +74,8 @@
     const bounds=stage.getBoundingClientRect();
     const center=lampCenter();
     if(!center)return;
-    const halfWidth=Math.min(center.width/2,bounds.width/2);
-    const halfHeight=Math.min(center.height/2,bounds.height/2);
+    const halfWidth=Math.min(center.width*.34,bounds.width/2);
+    const halfHeight=Math.min(center.height*.46,bounds.height/2);
     const nextX=Math.min(bounds.width-halfWidth,Math.max(halfWidth,x));
     const nextY=Math.min(bounds.height-halfHeight,Math.max(halfHeight,y));
     stage.style.setProperty("--lamp-x",`${nextX/bounds.width*100}%`);
@@ -79,7 +96,7 @@
     event.preventDefault();
     event.stopPropagation();
     stage?.classList.add("lamp-selected","lamp-dragging");
-    lampDrag={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,startCenterX:center.x,startCenterY:center.y,rotation:{...lampRotation}};
+    lampDrag={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,startCenterX:center.x,startCenterY:center.y,rotation:{...lampRotation},moved:false};
     lampHitTarget.setPointerCapture(event.pointerId);
   }
 
@@ -88,6 +105,8 @@
     event.preventDefault();
     const dx=event.clientX-lampDrag.startX;
     const dy=event.clientY-lampDrag.startY;
+    if(Math.hypot(dx,dy)>4)lampDrag.moved=true;
+    if(!lampDrag.moved)return;
     if(lampMode==="move")moveLampTo(lampDrag.startCenterX+dx,lampDrag.startCenterY+dy);
     else{
       lampRotation.yaw=lampDrag.rotation.yaw+dx*.8;
@@ -98,15 +117,24 @@
 
   function endLampDrag(event){
     if(!lampDrag||event.pointerId!==lampDrag.pointerId)return;
+    const moved=lampDrag.moved;
     lampDrag=null;
     stage?.classList.remove("lamp-dragging");
+    if(moved){
+      lampClickSuppressed=true;
+      requestAnimationFrame(()=>{lampClickSuppressed=false;});
+    }
   }
 
   lampHitTarget?.addEventListener("pointerdown",startLampDrag);
   lampHitTarget?.addEventListener("pointermove",moveLampDrag);
   lampHitTarget?.addEventListener("pointerup",endLampDrag);
   lampHitTarget?.addEventListener("pointercancel",endLampDrag);
-  lampHitTarget?.addEventListener("click",()=>stage?.classList.add("lamp-selected"));
+  lampHitTarget?.addEventListener("click",()=>{
+    if(lampClickSuppressed){lampClickSuppressed=false;return;}
+    stage?.classList.add("lamp-selected");
+    setLampLight(!lampLightOn);
+  });
   lampHitTarget?.addEventListener("keydown",event=>{
     if(event.key==="Escape"){stage?.classList.remove("lamp-selected");return;}
     if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key))return;
@@ -130,6 +158,7 @@
   });
 
   lampModeButtons.forEach(button=>button.addEventListener("click",()=>setLampMode(button.dataset.lampMode)));
+  lampLightToggle?.addEventListener("click",()=>setLampLight(!lampLightOn));
   lampReset?.addEventListener("click",()=>{
     stage?.style.removeProperty("--lamp-x");
     stage?.style.removeProperty("--lamp-y");
@@ -202,16 +231,28 @@
   }
 
   if(lampViewer){
-    lampViewer.addEventListener("load",()=>{
+    const setLampReady=ready=>{
+      if(!ready){
+        stage?.classList.remove("lamp-ready");
+        stage?.classList.add("lamp-fallback");
+        return;
+      }
       for(const material of lampViewer.model?.materials||[]){
         const finish=material.pbrMetallicRoughness;
-        finish.setBaseColorFactor("#c7b184");
-        finish.setMetallicFactor(.34);
-        finish.setRoughnessFactor(.38);
+        if(finish?.baseColorTexture){
+          finish.setBaseColorFactor("#ffffff");
+        }else if(finish){
+          finish.setBaseColorFactor("#c3ad82");
+          finish.setMetallicFactor(.48);
+          finish.setRoughnessFactor(.32);
+        }
       }
+      stage?.classList.remove("lamp-fallback");
       stage?.classList.add("lamp-ready");
-    });
-    lampViewer.addEventListener("error",()=>stage?.classList.remove("lamp-ready"));
+    };
+    lampViewer.addEventListener("load",()=>setLampReady(true));
+    lampViewer.addEventListener("error",()=>setLampReady(false));
+    if(lampViewer.model)setLampReady(true);
   }
 
   applyMotionMode();

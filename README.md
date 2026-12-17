@@ -18,9 +18,11 @@ A página tem uma única seção narrativa, com seis capítulos de texto que apa
 
 O arquivo usa `EXT_meshopt_compression`; a configuração `meshoptDecoderLocation` habilita o decodificador exigido pelo `<model-viewer>`. O visualizador e o decodificador usam CDNs externos, portanto a experiência 3D requer conexão à internet. O Tripo não retornou o total de créditos efetivamente debitado; 15 é apenas o preço de referência publicado para uma geração H2.5.
 
-`website/assets/abajur-piso-minimalista.glb` foi gerado por texto no Tripo usando H2.5 sem textura e exportado em GLB. A cena aplica acabamento champanhe ao material sem textura no navegador. O brilho quente sobre o cenário é simulado por CSS; o modelo não emite luz física. O MCP não expôs o total efetivamente debitado; 15 créditos é o preço de referência publicado para uma geração H2.5.
+`website/assets/abajur-piso-minimalista.glb` preserva o primeiro GLB do abajur. `website/assets/abajur-piso-minimalista-pbr.glb` usa a mesma geometria com uma textura PBR padrão 2K gerada no Tripo, orientada a tecido claro na cúpula e latão champanhe na haste e base. A aparência dos materiais é conceitual e não confirma os materiais reais de uma peça física. O Tripo MCP concluiu a tarefa, mas não retornou o débito efetivo; 10 créditos é somente a referência informada antes da aprovação.
 
-O abajur pode ser arrastado dentro da hero. O controle `Girar` usa arrasto horizontal para yaw e vertical para pitch, sem limite de 360°; as setas do teclado também movem ou giram, com `Shift` para passos maiores. `Restaurar` retorna à posição e orientação iniciais.
+O abajur inicia apagado. Clique nele ou no controle `Luz` para alternar a iluminação. O brilho da lâmpada, a área quente na cena e a reflexão sobre a poltrona são simulados por CSS; o GLB não emite luz física. O fallback vetorial só aparece se o modelo 3D falhar ao carregar.
+
+O abajur fica mais afastado da poltrona na posição inicial e pode ser arrastado dentro da hero. O controle `Girar` usa arrasto horizontal para yaw e vertical para pitch, sem limite de 360°; as setas do teclado também movem ou giram, com `Shift` para passos maiores. `Restaurar` retorna à posição e orientação iniciais.
 
 O rodapé atribui o modelo ao Tripo AI. Antes de usar o modelo numa campanha comercial, confira os termos de propriedade e uso da conta Tripo conectada.
 
