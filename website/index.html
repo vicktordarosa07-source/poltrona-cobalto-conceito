@@ -2,227 +2,160 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#e7e4dc">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e7df">
   <title>Dobra — Poltrona Cobalto 01</title>
-  <meta name="description" content="Um estudo visual da Poltrona Cobalto 01. Uma peça azul de silhueta contínua.">
+  <meta name="description" content="Explore a forma da Poltrona Cobalto 01 e do abajur em uma experiência tridimensional.">
   <link rel="canonical" href="https://poltrona-cobalto-conceito.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dobra — Poltrona Cobalto 01">
-  <meta property="og:description" content="Descubra a forma em azul cobalto.">
+  <meta property="og:description" content="Uma linha que vira presença. Explore a poltrona em três dimensões.">
   <meta property="og:url" content="https://poltrona-cobalto-conceito.vercel.app/">
   <meta property="og:image" content="https://poltrona-cobalto-conceito.vercel.app/assets/poltrona-original.png">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/poltrona-recorte.png" fetchpriority="high">
-  <link rel="stylesheet" href="css/site.css">
+  <meta property="og:image:alt" content="Poltrona azul cobalto com silhueta curva em um estúdio claro.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <script>self.ModelViewerElement=self.ModelViewerElement||{};self.ModelViewerElement.meshoptDecoderLocation="https://cdn.jsdelivr.net/npm/meshoptimizer/meshopt_decoder.js";</script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
-  <script defer src="js/config.js"></script>
-  <script defer src="js/main.js"></script>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-
-  <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Dobra, início"><span class="brand-mark" aria-hidden="true">d</span><span>Dobra</span></a>
-    <button class="header-contact" type="button" data-contact>Fale sobre a peça <span aria-hidden="true">↗</span></button>
+  <header class="topbar" id="topo">
+    <a class="brand" href="#topo" aria-label="Dobra — início">
+      <span class="brand-mark" aria-hidden="true">d</span>
+      <span>DOBRA <small>OBJETOS EM ESTUDO</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#poltrona">Poltrona</a>
+      <a href="#abajur">Abajur</a>
+    </nav>
+    <button class="header-cta" type="button" data-contact>Fale sobre a peça <span aria-hidden="true">↗</span></button>
   </header>
 
   <main id="conteudo">
-    <section class="experience" id="inicio" aria-labelledby="hero-title">
-      <div class="experience-track" data-experience-track>
-        <div class="experience-pin">
-          <div class="experience-layout">
-            <div class="hero-stage" aria-label="Poltrona tridimensional que gira conforme a rolagem">
-              <div class="stage-backdrop" aria-hidden="true"></div>
-              <div class="lamp-spill" aria-hidden="true"></div>
-              <div class="lamp-object" id="lamp-object" aria-hidden="true">
-              <svg class="scene-lamp" viewBox="0 0 180 500" aria-hidden="true" focusable="false">
-                <defs>
-                  <linearGradient id="floor-lamp-metal" x1="0" x2="1">
-                    <stop offset="0" stop-color="#8c7551"/>
-                    <stop offset=".28" stop-color="#e5d2a9"/>
-                    <stop offset=".55" stop-color="#b49a6d"/>
-                    <stop offset=".82" stop-color="#f3e2bd"/>
-                    <stop offset="1" stop-color="#816c4b"/>
-                  </linearGradient>
-                  <linearGradient id="floor-lamp-shade" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#fff9eb"/>
-                    <stop offset=".48" stop-color="#e6d6ba"/>
-                    <stop offset="1" stop-color="#bca985"/>
-                  </linearGradient>
-                  <radialGradient id="floor-lamp-bulb">
-                    <stop offset="0" stop-color="#fff8df" stop-opacity=".95"/>
-                    <stop offset=".55" stop-color="#ffe8b4" stop-opacity=".72"/>
-                    <stop offset="1" stop-color="#ffd58a" stop-opacity="0"/>
-                  </radialGradient>
-                  <filter id="floor-lamp-soft-glow" x="-150%" y="-150%" width="400%" height="400%">
-                    <feGaussianBlur stdDeviation="9"/>
-                  </filter>
-                </defs>
-                <ellipse cx="91" cy="480" rx="55" ry="11" fill="#312b21" opacity=".12"/>
-                <ellipse cx="91" cy="474" rx="47" ry="8" fill="url(#floor-lamp-metal)"/>
-                <path d="M91 467 C90 384 92 278 90 145" fill="none" stroke="url(#floor-lamp-metal)" stroke-width="8" stroke-linecap="round"/>
-                <path d="M90 151 L90 134" fill="none" stroke="url(#floor-lamp-metal)" stroke-width="7" stroke-linecap="round"/>
-                <ellipse class="scene-lamp-bulb-glow" cx="90" cy="150" rx="43" ry="19" fill="url(#floor-lamp-bulb)" filter="url(#floor-lamp-soft-glow)"/>
-                <ellipse class="scene-lamp-bulb" cx="90" cy="143" rx="26" ry="8" fill="#8e7650" opacity=".54"/>
-                <path d="M27 136 C31 79 59 43 90 37 C121 43 149 79 153 136 C117 150 63 150 27 136Z" fill="url(#floor-lamp-shade)" stroke="#a48f6b" stroke-opacity=".48" stroke-width="2"/>
-                <path d="M29 136 C67 151 113 151 151 136" fill="none" stroke="#fff7df" stroke-opacity=".94" stroke-width="5"/>
-                <path d="M52 100 C60 69 74 52 90 47" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-              <model-viewer id="lamp-viewer" class="lamp-viewer" src="assets/abajur-piso-minimalista-pbr.glb" alt="" loading="eager" reveal="auto" orientation="0deg 0deg 0deg" camera-orbit="38deg 82deg 118%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="1" exposure="1.08" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
-              <span class="lamp-source-glow" aria-hidden="true"></span>
-              </div>
-              <button class="lamp-hit-target" id="lamp-hit-target" type="button" aria-label="Abajur 3D; clique para ligar ou apagar a luz. Arraste para mover." aria-pressed="false" aria-describedby="lamp-instructions lamp-light-status" title="Clique para acender ou apagar. Arraste para mover o abajur."></button>
-              <div class="lamp-controls" role="group" aria-label="Controles do abajur">
-                <button type="button" class="lamp-control is-active" data-lamp-mode="move" aria-pressed="true">Mover</button>
-                <button type="button" class="lamp-control" data-lamp-mode="rotate" aria-pressed="false">Girar</button>
-                <button type="button" class="lamp-control lamp-light-toggle" data-lamp-toggle aria-pressed="false" aria-label="Ligar a luz do abajur" title="Ligar ou apagar a luz">Luz</button>
-                <button type="button" class="lamp-control lamp-reset" data-lamp-reset aria-label="Restaurar posição e rotação do abajur" title="Restaurar">↺</button>
-              </div>
-              <p class="viewer-status" id="lamp-instructions" aria-live="polite">Clique no abajur para acender ou apagar a luz. No modo Mover, arraste para reposicionar. No modo Girar, arraste na horizontal para girar e na vertical para incliná-lo, inclusive de ponta-cabeça. As setas do teclado também movem ou giram o abajur; use Shift para passos maiores.</p>
-              <p class="viewer-status" id="lamp-light-status" role="status" aria-live="polite">Luz apagada.</p>
-              <div class="chair-artwork">
-                <img class="chair-fallback" src="assets/poltrona-recorte.png" alt="" aria-hidden="true">
-                <model-viewer id="chair-viewer" class="chair-viewer" poster="assets/poltrona-recorte.png" alt="Modelo tridimensional da Poltrona Cobalto 01. Seu ângulo acompanha a rolagem; use mouse ou toque para explorar." loading="eager" reveal="auto" camera-controls touch-action="pan-y" shadow-intensity="0.85" exposure="1.05" camera-orbit="180deg 72deg 112%" min-camera-orbit="auto auto 108%" interaction-prompt="none" environment-image="neutral" tone-mapping="neutral"></model-viewer>
-              </div>
-              <div class="lamp-reflection" aria-hidden="true"></div>
-              <p class="viewer-status" id="viewer-status" aria-live="polite">A foto permanece disponível enquanto o modelo 3D carrega.</p>
-            </div>
-
-            <div class="experience-copy">
-              <div class="story-chapters" aria-label="Descobertas da poltrona">
-                <article class="story-chapter is-active" data-chapter>
-                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Uma peça em azul cobalto</p>
-                  <h1 id="hero-title">O azul<br>tem <em>forma.</em></h1>
-                  <div class="hero-bottom"><p>Poltrona Cobalto 01<br>Um estudo sobre linha, volume e presença.</p><span class="scroll-cue"><span aria-hidden="true">↓</span> Role para começar</span></div>
-                </article>
-
-                <article class="story-chapter" data-chapter>
-                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> A silhueta</p>
-                  <h2>Um gesto<br>em uma só <em>linha.</em></h2>
-                  <p class="chapter-note">Encosto, assento e apoio percorrem uma curva contínua.</p>
-                </article>
-
-                <article class="story-chapter" data-chapter>
-                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> O encontro</p>
-                  <h2>A curva<br>não perde o <em>fio.</em></h2>
-                  <p class="chapter-note">A transição entre encosto e assento mantém o movimento da forma.</p>
-                </article>
-
-                <article class="story-chapter" data-chapter>
-                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> O azul</p>
-                  <h2>Uma cor que<br>ganha <em>presença.</em></h2>
-                  <p class="chapter-note">O cobalto se destaca contra o fundo claro e acompanha cada curva.</p>
-                </article>
-
-                <article class="story-chapter" data-chapter>
-                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> O vão</p>
-                  <h2>O espaço<br>também desenha a <em>peça.</em></h2>
-                  <p class="chapter-note">Sob o assento, a curva deixa um espaço aberto até o chão.</p>
-                </article>
-
-                <article class="story-chapter story-chapter-contact" data-chapter>
-                  <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Dobra</p>
-                  <h2>O próximo passo<br>é uma <em>conversa.</em></h2>
-                  <p class="chapter-note">Quer saber mais sobre a Poltrona Cobalto 01?</p>
-                  <button class="contact-trigger" type="button" data-contact>Fale sobre a peça <span aria-hidden="true">↗</span></button>
-                  <div class="story-meta"><span>Nome conceitual provisório</span><span>Preço e dados técnicos a confirmar</span><span>Modelo 3D via Tripo AI</span></div>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <div class="experience-footer">
-            <div class="experience-progress" role="progressbar" aria-label="Progresso da experiência" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="0 graus">
-              <span class="experience-progress-fill"></span>
-            </div>
-          </div>
-        </div>
+    <section class="journey" id="poltrona" aria-label="Poltrona Cobalto 01">
+      <div class="journey-stage" aria-label="Modelo 3D interativo da poltrona">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="stage-floor" aria-hidden="true"></div>
+        <model-viewer id="chair-viewer" src="assets/poltrona-cobalto.glb" poster="assets/poltrona-recorte.png" alt="Poltrona azul cobalto de silhueta curva, visualizada em três dimensões." loading="eager" reveal="auto" camera-controls touch-action="pan-y" camera-orbit="218deg 72deg 112%" min-camera-orbit="auto auto 95%" max-camera-orbit="auto auto 185%" field-of-view="29deg" shadow-intensity="0.9" exposure="1.05" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
+        <div class="stage-caption"><span>MODELO 3D CONCEITUAL</span><span>Arraste para explorar</span></div>
       </div>
+
+      <div class="journey-copy">
+        <section class="intro-panel" aria-labelledby="hero-title">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> UM OBJETO EM AZUL COBALTO</p>
+          <h1 id="hero-title">Uma linha<br>que vira<br><em>presença.</em></h1>
+          <p class="intro-copy">Encosto, assento e apoio desenham uma curva contínua. O modelo deixa a peça ser observada de todos os ângulos.</p>
+          <div class="intro-actions">
+            <a class="button button-dark" href="#forma">Explorar a forma <span aria-hidden="true">↓</span></a>
+            <button class="text-link" type="button" data-contact>Fale sobre a peça <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="scroll-note"><span>ROLE PARA DESCOBRIR</span><i aria-hidden="true"></i></p>
+        </section>
+
+        <section class="form-story" id="forma" aria-label="Detalhes observáveis da poltrona">
+          <article class="story-chapter" data-chapter>
+            <p class="chapter-tag">A SILHUETA</p>
+            <h2>Tudo começa<br>com <em>uma curva.</em></h2>
+            <p>Encosto, assento e apoio se encontram num traço contínuo que define o contorno da peça.</p>
+            <span class="chapter-cue">Arraste o modelo para acompanhar a linha</span>
+          </article>
+          <article class="story-chapter" data-chapter>
+            <p class="chapter-tag">O ESPAÇO</p>
+            <h2>O vão também<br>faz parte do <em>desenho.</em></h2>
+            <p>A abertura sob a curva revela outra leitura da poltrona e deixa o perfil aparecer.</p>
+            <span class="chapter-cue">Observe o espaço entre as linhas</span>
+          </article>
+          <article class="story-chapter" data-chapter>
+            <p class="chapter-tag">O AZUL</p>
+            <h2>Uma cor que<br>acompanha o <em>volume.</em></h2>
+            <p>O cobalto percorre a superfície e revela planos e variações de tom com a luz.</p>
+            <span class="chapter-cue">A cor vista por outro ângulo</span>
+          </article>
+          <article class="story-end" data-chapter>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> POLTRONA COBALTO 01</p>
+            <h2>Uma forma<br>para olhar<br><em>de perto.</em></h2>
+            <p>Modelo 3D conceitual baseado na fotografia de referência. Preço, medidas e materiais ainda não foram confirmados.</p>
+            <button class="button button-blue" type="button" data-contact>Fale sobre a peça <span aria-hidden="true">↗</span></button>
+          </article>
+        </section>
+      </div>
+      <div class="scroll-progress" aria-hidden="true"><span id="chair-progress"></span></div>
     </section>
 
-    <div class="lamp-gateway-sentinel" id="lamp-gateway-sentinel" aria-hidden="true"></div>
-
-    <section class="lamp-story-track" id="abajur" data-lamp-story-track hidden aria-label="Apresentação do abajur de piso" aria-hidden="true" inert>
-      <div class="lamp-story-pin">
-        <div class="lamp-story-content">
-          <div class="lamp-story-copy">
-            <div class="lamp-story-chapters" aria-label="Sobre o abajur">
-              <article class="lamp-story-chapter is-active" data-lamp-chapter>
-                <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Abajur de piso</p>
-                <h2 tabindex="-1">A luz também<br><em>desenha.</em></h2>
-                <p class="lamp-story-description">Uma cúpula clara, uma haste curva e uma base circular formam uma silhueta que se destaca mesmo antes de a luz acender.</p>
-                <p class="lamp-story-hint">Role para percorrer a forma.</p>
-              </article>
-              <article class="lamp-story-chapter" data-lamp-chapter>
-                <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Cúpula</p>
-                <h2>Um contorno<br>de luz <em>suave.</em></h2>
-                <p class="lamp-story-description">A cúpula arredondada concentra o olhar no topo e cria um perfil amplo, de borda curva.</p>
-              </article>
-              <article class="lamp-story-chapter" data-lamp-chapter>
-                <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Haste</p>
-                <h2>Uma curva<br>que conduz o <em>olhar.</em></h2>
-                <p class="lamp-story-description">A haste sobe a partir da base, muda de direção e encontra a cúpula em um gesto contínuo.</p>
-              </article>
-              <article class="lamp-story-chapter" data-lamp-chapter>
-                <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Base</p>
-                <h2>O desenho<br>encontra o <em>chão.</em></h2>
-                <p class="lamp-story-description">A base circular encerra a composição e deixa a silhueta visualmente ancorada ao piso.</p>
-              </article>
-              <article class="lamp-story-chapter lamp-story-chapter-contact" data-lamp-chapter>
-                <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Dobra</p>
-                <h2>Uma peça<br>para mudar a <em>cena.</em></h2>
-                <p class="lamp-story-description">A luz desta apresentação é simulada na página. Quer saber mais sobre o abajur?</p>
-                <button class="contact-trigger" type="button" data-contact data-product="abajur">Fale sobre o abajur <span aria-hidden="true">↗</span></button>
-              </article>
-            </div>
-          </div>
-
-          <div class="lamp-story-visual">
-            <div class="lamp-story-light" aria-hidden="true"></div>
-            <model-viewer id="lamp-story-viewer" class="lamp-story-viewer" src="assets/abajur-piso-minimalista-pbr.glb" alt="Modelo tridimensional do abajur de piso, com cúpula arredondada, haste curva e base circular." loading="lazy" reveal="auto" camera-controls touch-action="pan-y" orientation="0deg 0deg 0deg" camera-orbit="32deg 78deg 112%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="1" exposure="1.08" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
-            <span class="lamp-story-source" aria-hidden="true"></span>
-            <span class="lamp-story-halo" aria-hidden="true"></span>
-            <div class="lamp-story-controls">
-              <button class="lamp-story-light-toggle" id="lamp-story-light-toggle" type="button" aria-pressed="false">Acender a luz <span aria-hidden="true">↗</span></button>
-              <p class="viewer-status">Arraste para explorar o modelo 3D.</p>
-            </div>
-          </div>
+    <section class="lamp-section" id="abajur" aria-label="Apresentação do abajur de piso">
+      <div class="lamp-stage" id="lamp-stage" aria-label="Abajur 3D interativo">
+        <div class="lamp-room-glow" aria-hidden="true"></div>
+        <div class="lamp-floor" aria-hidden="true"></div>
+        <div class="lamp-object" id="lamp-object">
+          <model-viewer id="lamp-viewer" class="lamp-viewer" src="assets/abajur-piso-minimalista-pbr.glb" alt="Abajur de piso conceitual com cúpula arredondada, haste curva e base circular." loading="lazy" reveal="auto" orientation="0deg 0deg 0deg" camera-orbit="32deg 78deg 112%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="1" exposure="1.08" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
+          <button class="lamp-hit-target" id="lamp-hit-target" type="button" aria-label="Abajur 3D. Clique para acender ou apagar a luz. Use os controles Mover e Girar para explorar." aria-pressed="false" aria-describedby="lamp-instructions lamp-light-status"></button>
         </div>
-        <div class="lamp-story-footer">
-          <div class="lamp-story-progress" role="progressbar" aria-label="Progresso da apresentação do abajur" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <span class="lamp-story-progress-fill"></span>
-          </div>
+        <div class="lamp-stage-caption"><span>MODELO 3D CONCEITUAL</span><span>Arraste para posicionar</span></div>
+        <div class="lamp-controls" role="group" aria-label="Controles do abajur">
+          <button type="button" class="lamp-control is-active" data-lamp-mode="move" aria-pressed="true">Mover</button>
+          <button type="button" class="lamp-control" data-lamp-mode="rotate" aria-pressed="false">Girar</button>
+          <button type="button" class="lamp-control lamp-light-toggle" data-lamp-toggle aria-pressed="false" aria-label="Acender a luz do abajur">Luz <span aria-hidden="true">◐</span></button>
+          <button type="button" class="lamp-control lamp-reset" data-lamp-reset aria-label="Restaurar posição e rotação do abajur" title="Restaurar posição e rotação">↺</button>
         </div>
+        <p class="viewer-status" id="lamp-instructions">No modo Mover, arraste para reposicionar. No modo Girar, arraste na horizontal para girar e na vertical para inclinar o abajur, inclusive de ponta-cabeça. As setas do teclado também funcionam; Shift aumenta o passo.</p>
+        <p class="viewer-status" id="lamp-light-status" role="status" aria-live="polite">Luz apagada.</p>
       </div>
+
+      <div class="lamp-story-copy">
+        <article class="lamp-chapter lamp-intro" data-lamp-chapter aria-labelledby="lamp-title">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line" aria-hidden="true"></span> UMA SEGUNDA PRESENÇA</p>
+          <h2 id="lamp-title">A luz também<br><em>desenha.</em></h2>
+          <p>Cúpula arredondada, haste curva e base circular compõem uma silhueta vertical ao lado da poltrona.</p>
+          <p class="lamp-note">O modelo 3D é conceitual. Materiais reais ainda não foram confirmados.</p>
+        </article>
+        <article class="lamp-chapter" data-lamp-chapter>
+          <p class="chapter-tag chapter-tag-light">A CÚPULA</p>
+          <h2>Uma curva<br>que <em>concentra.</em></h2>
+          <p>A forma arredondada da cúpula marca o ponto mais alto do desenho e conduz o olhar.</p>
+          <span class="chapter-cue chapter-cue-light">Clique no modelo para ligar a luz</span>
+        </article>
+        <article class="lamp-chapter" data-lamp-chapter>
+          <p class="chapter-tag chapter-tag-light">A HASTE</p>
+          <h2>Uma linha<br>em <em>equilíbrio.</em></h2>
+          <p>A haste curva leva o olhar da cúpula até a base circular.</p>
+          <span class="chapter-cue chapter-cue-light">Use Girar para explorar a inclinação</span>
+        </article>
+        <article class="lamp-chapter" data-lamp-chapter>
+          <p class="chapter-tag chapter-tag-light">A LUZ</p>
+          <h2>Acenda.<br>Mude a <em>cena.</em></h2>
+          <p>O brilho e a luz sobre o ambiente são simulados no navegador; o modelo não emite luz física.</p>
+          <button class="button button-light lamp-story-toggle" id="lamp-story-light-toggle" type="button" aria-pressed="false">Acender a luz <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="lamp-chapter lamp-contact" data-lamp-chapter>
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line" aria-hidden="true"></span> DOBRA / ABAJUR DE PISO</p>
+          <h2>Quer conhecer<br>esta <em>peça?</em></h2>
+          <p>Fale com a marca sobre o abajur. O canal de WhatsApp ainda não está configurado.</p>
+          <button class="button button-light" type="button" data-contact data-product="abajur">Fale sobre o abajur <span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+      <div class="lamp-progress" aria-hidden="true"><span id="lamp-progress-fill"></span></div>
     </section>
+
+    <footer class="site-footer">
+      <a class="brand" href="#topo"><span class="brand-mark" aria-hidden="true">d</span><span>DOBRA <small>NOME CONCEITUAL PROVISÓRIO</small></span></a>
+      <span>MODELOS 3D CONCEITUAIS · TRIPO AI</span>
+      <a href="#topo">VOLTAR AO TOPO ↑</a>
+    </footer>
   </main>
 
-  <div class="lamp-gateway" id="lamp-gateway" role="dialog" aria-modal="true" aria-labelledby="lamp-gateway-title" aria-hidden="true" inert>
-    <div class="lamp-gateway-light" aria-hidden="true"></div>
-    <div class="lamp-gateway-content">
-      <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Uma última luz</p>
-      <h2 id="lamp-gateway-title">Clique no<br><em>abajur.</em></h2>
-      <p class="lamp-gateway-note">Uma nova cena espera por você.</p>
-    </div>
-    <div class="lamp-gateway-object">
-      <model-viewer id="lamp-gateway-viewer" class="lamp-gateway-viewer" src="assets/abajur-piso-minimalista-pbr.glb" alt="Abajur de piso em 3D. Clique para entrar em sua apresentação." loading="eager" reveal="auto" touch-action="none" orientation="0deg 0deg 0deg" camera-orbit="32deg 78deg 112%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="1" exposure="1.08" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
-      <span class="lamp-gateway-source" aria-hidden="true"></span>
-      <span class="lamp-gateway-halo" aria-hidden="true"></span>
-      <button class="lamp-gateway-hit" id="lamp-gateway-hit" type="button" aria-label="Clique no abajur para acender a luz e abrir a apresentação" aria-describedby="lamp-gateway-instructions" title="Clique no abajur"></button>
-      <p class="viewer-status" id="lamp-gateway-instructions">Clique ou toque no abajur. Arraste para girá-lo; use as setas quando o botão estiver selecionado.</p>
-    </div>
-    <p class="viewer-status" id="lamp-gateway-status" role="status" aria-live="polite">Fim da apresentação da poltrona. Clique no abajur para continuar.</p>
-  </div>
-
   <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title">
-    <form method="dialog"><button class="dialog-close" aria-label="Fechar janela">×</button></form>
-    <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Próximo passo</p>
-    <h2 id="dialog-title">Vamos falar<br>sobre o azul?</h2>
-    <p class="dialog-message" id="dialog-message">O WhatsApp ainda não foi conectado. Quando o número da marca estiver definido, este botão abre a conversa diretamente.</p>
-    <button class="dialog-done" type="button" data-dialog-close>Fechar <span aria-hidden="true">×</span></button>
+    <button class="dialog-close" type="button" aria-label="Fechar">×</button>
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> CONTATO</p>
+    <h2 id="dialog-title">Vamos conversar<br>sobre a peça?</h2>
+    <p id="dialog-message">O WhatsApp da marca ainda não foi conectado. Nenhuma mensagem foi enviada.</p>
+    <button class="button button-dark" type="button" data-dialog-close>Entendi</button>
   </dialog>
 </body>
 </html>
