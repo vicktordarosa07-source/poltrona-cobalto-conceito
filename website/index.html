@@ -37,6 +37,7 @@
             <div class="hero-stage" aria-label="Poltrona tridimensional que gira conforme a rolagem">
               <div class="stage-backdrop" aria-hidden="true"></div>
               <div class="lamp-spill" aria-hidden="true"></div>
+              <div class="lamp-object" id="lamp-object" aria-hidden="true">
               <svg class="scene-lamp" viewBox="0 0 180 500" aria-hidden="true" focusable="false">
                 <defs>
                   <linearGradient id="floor-lamp-metal" x1="0" x2="1">
@@ -70,7 +71,15 @@
                 <path d="M29 136 C67 151 113 151 151 136" fill="none" stroke="#fff7df" stroke-opacity=".94" stroke-width="5"/>
                 <path d="M52 100 C60 69 74 52 90 47" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="3" stroke-linecap="round"/>
               </svg>
-              <model-viewer id="lamp-viewer" class="lamp-viewer" src="assets/abajur-piso-minimalista.glb" alt="" aria-hidden="true" loading="eager" reveal="auto" camera-orbit="28deg 74deg 118%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="0.7" exposure="1.12" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
+              <model-viewer id="lamp-viewer" class="lamp-viewer" src="assets/abajur-piso-minimalista.glb" alt="" loading="eager" reveal="auto" orientation="0deg 0deg 0deg" camera-orbit="28deg 74deg 118%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="0.7" exposure="1.12" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
+              </div>
+              <button class="lamp-hit-target" id="lamp-hit-target" type="button" aria-label="Abajur 3D. Arraste para mover. Use Girar para inclinar e rodar." aria-describedby="lamp-instructions" title="Arraste para mover o abajur"></button>
+              <div class="lamp-controls" role="group" aria-label="Controles do abajur">
+                <button type="button" class="lamp-control is-active" data-lamp-mode="move" aria-pressed="true">Mover</button>
+                <button type="button" class="lamp-control" data-lamp-mode="rotate" aria-pressed="false">Girar</button>
+                <button type="button" class="lamp-control lamp-reset" data-lamp-reset aria-label="Restaurar posição e rotação do abajur" title="Restaurar">↺</button>
+              </div>
+              <p class="viewer-status" id="lamp-instructions" aria-live="polite">No modo Mover, arraste o abajur. No modo Girar, arraste na horizontal para girar e na vertical para incliná-lo, inclusive de ponta-cabeça. As setas do teclado também movem ou giram o abajur; use Shift para passos maiores.</p>
               <div class="chair-artwork">
                 <img class="chair-fallback" src="assets/poltrona-recorte.png" alt="" aria-hidden="true">
                 <model-viewer id="chair-viewer" class="chair-viewer" poster="assets/poltrona-recorte.png" alt="Modelo tridimensional da Poltrona Cobalto 01. Seu ângulo acompanha a rolagem; use mouse ou toque para explorar." loading="eager" reveal="auto" camera-controls touch-action="pan-y" shadow-intensity="0.85" exposure="1.05" camera-orbit="180deg 72deg 112%" min-camera-orbit="auto auto 108%" interaction-prompt="none" environment-image="neutral" tone-mapping="neutral"></model-viewer>

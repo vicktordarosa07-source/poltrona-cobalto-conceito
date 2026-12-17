@@ -20,6 +20,8 @@ O arquivo usa `EXT_meshopt_compression`; a configuração `meshoptDecoderLocatio
 
 `website/assets/abajur-piso-minimalista.glb` foi gerado por texto no Tripo usando H2.5 sem textura e exportado em GLB. A cena aplica acabamento champanhe ao material sem textura no navegador. O brilho quente sobre o cenário é simulado por CSS; o modelo não emite luz física. O MCP não expôs o total efetivamente debitado; 15 créditos é o preço de referência publicado para uma geração H2.5.
 
+O abajur pode ser arrastado dentro da hero. O controle `Girar` usa arrasto horizontal para yaw e vertical para pitch, sem limite de 360°; as setas do teclado também movem ou giram, com `Shift` para passos maiores. `Restaurar` retorna à posição e orientação iniciais.
+
 O rodapé atribui o modelo ao Tripo AI. Antes de usar o modelo numa campanha comercial, confira os termos de propriedade e uso da conta Tripo conectada.
 
 ## Imagens
