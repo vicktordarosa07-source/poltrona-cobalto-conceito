@@ -142,6 +142,30 @@
         </div>
       </div>
     </section>
+
+    <section class="lamp-epilogue" id="abajur" aria-labelledby="lamp-epilogue-prompt-title">
+      <div class="lamp-epilogue-bloom" aria-hidden="true"></div>
+      <div class="lamp-epilogue-copy">
+        <div class="lamp-epilogue-prompt" id="lamp-epilogue-prompt">
+          <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Uma última luz</p>
+          <h2 id="lamp-epilogue-prompt-title">Clique no<br><em>abajur.</em></h2>
+        </div>
+        <article class="lamp-epilogue-story" id="lamp-epilogue-story" aria-hidden="true" inert>
+          <p class="kicker"><span class="kicker-line" aria-hidden="true"></span> Abajur de piso</p>
+          <h2 id="lamp-epilogue-title">A luz também<br><em>desenha.</em></h2>
+          <p class="lamp-epilogue-description">Da cúpula clara à base circular, a silhueta conduz o olhar e dá outra presença ao espaço. Um toque muda a luz; a forma continua no centro da cena.</p>
+          <p class="lamp-epilogue-note">Arraste o modelo para observar o abajur por outros ângulos.</p>
+        </article>
+      </div>
+      <div class="lamp-epilogue-object">
+        <model-viewer id="lamp-epilogue-viewer" class="lamp-epilogue-viewer" src="assets/abajur-piso-minimalista-pbr.glb" alt="Abajur de piso em 3D. Clique para acender a luz ou arraste para observar a forma de outros ângulos." loading="lazy" reveal="auto" touch-action="none" orientation="0deg 0deg 0deg" camera-orbit="32deg 78deg 112%" camera-target="auto auto auto" field-of-view="30deg" shadow-intensity="1" exposure="1.08" environment-image="neutral" tone-mapping="neutral" interaction-prompt="none"></model-viewer>
+        <span class="lamp-epilogue-source" aria-hidden="true"></span>
+        <span class="lamp-epilogue-halo" aria-hidden="true"></span>
+        <button class="lamp-epilogue-hit" id="lamp-epilogue-hit" type="button" aria-label="Acender o abajur para revelar sua seção" aria-pressed="false" aria-describedby="lamp-epilogue-instructions" title="Clique no abajur para acender a luz"></button>
+        <p class="viewer-status" id="lamp-epilogue-instructions" aria-live="polite">Clique no abajur para acender a luz e revelar a história dele. Depois de aceso, clique novamente para alternar a luz; arraste para girar o modelo.</p>
+      </div>
+      <p class="lamp-epilogue-status viewer-status" id="lamp-epilogue-status" role="status" aria-live="polite">Fim da história da poltrona. O abajur está apagado.</p>
+    </section>
   </main>
 
   <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title">

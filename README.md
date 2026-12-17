@@ -10,7 +10,7 @@ Abra um terminal nesta pasta e execute `node preview.mjs`. Depois acesse `http:/
 
 ## Experiência de scroll
 
-A página tem uma única seção narrativa, com seis capítulos de texto que aparecem conforme o visitante rola. O modelo Tripo fica na hero e completa um giro de 360° ligado ao progresso do scroll; não há miniaturas nem contadores visuais de ângulo ou etapa. A rolagem é nativa, sem hijacking; mouse, toque e teclado continuam disponíveis para inspecionar o modelo. Com `prefers-reduced-motion`, a rotação ligada ao scroll e o pin são removidos e os capítulos ficam em fluxo estático. O fundo contínuo da hero usa o mesmo tom claro atrás da poltrona e da tipografia. O recorte transparente é o fallback enquanto o modelo carrega.
+A página abre com seis capítulos sobre a poltrona, revelados conforme o visitante rola. O modelo Tripo fica na hero e completa um giro de 360° ligado ao progresso do scroll; não há miniaturas nem contadores visuais de ângulo ou etapa. A rolagem é nativa, sem hijacking; mouse, toque e teclado continuam disponíveis para inspecionar os modelos. No fim da jornada, uma seção escura convida a clicar no abajur. O toque acende a luz, revela uma cena mais clara e abre o capítulo final dedicado à forma do abajur. Com `prefers-reduced-motion`, o pin e o giro por scroll são removidos, os capítulos ficam em fluxo estático e a cena final continua disponível na página. O fundo contínuo da hero usa o mesmo tom claro atrás da poltrona e da tipografia. O recorte transparente é o fallback enquanto o modelo da poltrona carrega.
 
 ## Modelo 3D
 
@@ -23,6 +23,8 @@ O arquivo usa `EXT_meshopt_compression`; a configuração `meshoptDecoderLocatio
 O abajur inicia apagado. Clique nele ou no controle `Luz` para alternar a iluminação. O brilho da lâmpada, a área quente na cena e a reflexão sobre a poltrona são simulados por CSS; o GLB não emite luz física. O fallback vetorial só aparece se o modelo 3D falhar ao carregar.
 
 O abajur fica mais afastado da poltrona na posição inicial e pode ser arrastado dentro da hero. O controle `Girar` usa arrasto horizontal para yaw e vertical para pitch, sem limite de 360°; as setas do teclado também movem ou giram, com `Shift` para passos maiores. `Restaurar` retorna à posição e orientação iniciais.
+
+A cena final reutiliza o mesmo GLB PBR. Clique ou toque no abajur para revelar o capítulo dedicado; arrastar ou usar as setas gira o modelo. A luz, o halo sobre o abajur e a abertura da cena são simulados no navegador por CSS.
 
 O rodapé atribui o modelo ao Tripo AI. Antes de usar o modelo numa campanha comercial, confira os termos de propriedade e uso da conta Tripo conectada.
 

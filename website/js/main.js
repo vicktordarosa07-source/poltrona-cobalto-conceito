@@ -12,6 +12,13 @@
   const lampLightToggle=document.querySelector("[data-lamp-toggle]");
   const lampInstructions=document.querySelector("#lamp-instructions");
   const lampLightStatus=document.querySelector("#lamp-light-status");
+  const lampEpilogue=document.querySelector("#abajur");
+  const lampEpilogueViewer=document.querySelector("#lamp-epilogue-viewer");
+  const lampEpilogueHit=document.querySelector("#lamp-epilogue-hit");
+  const lampEpiloguePrompt=document.querySelector("#lamp-epilogue-prompt");
+  const lampEpilogueStory=document.querySelector("#lamp-epilogue-story");
+  const lampEpilogueStatus=document.querySelector("#lamp-epilogue-status");
+  const themeColor=document.querySelector('meta[name="theme-color"]');
   const status=document.querySelector("#viewer-status");
   const chapters=[...document.querySelectorAll("[data-chapter]")];
   const progressbar=document.querySelector(".experience-progress");
@@ -24,6 +31,9 @@
   let lampClickSuppressed=false;
   let lampLightOn=false;
   let lampRotation={roll:0,pitch:0,yaw:0};
+  let epiloguePointer=null;
+  let epilogueClickSuppressed=false;
+  let epilogueRotation={pitch:0,yaw:0};
 
   function orbitForViewport(reduced){
     const distance=matchMedia("(max-width:720px)").matches?"164%":"112%";
@@ -61,6 +71,84 @@
       ?"Luz acesa. Um brilho quente acompanha o abajur e alcança a cena."
       :"Luz apagada.";
   }
+
+  function syncEpilogueTheme(){
+    const epilogueLit=lampEpilogue?.classList.contains("is-lit")||false;
+    root.classList.toggle("lamp-epilogue-lit",epilogueLit);
+    const epilogueDark=root.classList.contains("lamp-epilogue-visible")&&!epilogueLit;
+    themeColor?.setAttribute("content",epilogueDark?"#080a0e":"#e7e4dc");
+  }
+
+  function setEpilogueLight(on){
+    if(!lampEpilogue)return;
+    const isLit=Boolean(on);
+    const wasRevealed=lampEpilogue.classList.contains("is-revealed");
+    lampEpilogue.classList.toggle("is-lit",isLit);
+    lampEpilogue.classList.add("is-revealed");
+    lampEpilogue.setAttribute("aria-labelledby","lamp-epilogue-title");
+    lampEpiloguePrompt?.setAttribute("aria-hidden","true");
+    if(lampEpiloguePrompt)lampEpiloguePrompt.inert=true;
+    lampEpilogueStory?.setAttribute("aria-hidden","false");
+    if(lampEpilogueStory)lampEpilogueStory.inert=false;
+    lampEpilogueHit?.setAttribute("aria-pressed",String(isLit));
+    lampEpilogueHit?.setAttribute("aria-label",isLit
+      ?"Apagar a luz do abajur"
+      :"Acender a luz do abajur; a história do abajur continua aberta");
+    lampEpilogueHit?.setAttribute("title",isLit?"Apagar a luz do abajur":"Acender a luz do abajur");
+    if(lampEpilogueStatus)lampEpilogueStatus.textContent=isLit
+      ?"Abajur aceso. A luz revelou a seção dedicada à sua forma."
+      :wasRevealed
+        ?"Abajur apagado. A história continua aberta; clique para reacender."
+        :"Fim da história da poltrona. O abajur está apagado.";
+    syncEpilogueTheme();
+  }
+
+  function rotateEpilogueLamp(yaw,pitch){
+    epilogueRotation.yaw=yaw;
+    epilogueRotation.pitch=pitch;
+    if(lampEpilogueViewer)lampEpilogueViewer.orientation=`0deg ${pitch}deg ${yaw}deg`;
+  }
+
+  lampEpilogueHit?.addEventListener("pointerdown",event=>{
+    if(event.button!==0)return;
+    epiloguePointer={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,lastX:event.clientX,lastY:event.clientY,moved:false,rotation:{...epilogueRotation}};
+    lampEpilogueHit.setPointerCapture(event.pointerId);
+  });
+  lampEpilogueHit?.addEventListener("pointermove",event=>{
+    if(!epiloguePointer||event.pointerId!==epiloguePointer.pointerId)return;
+    const dx=event.clientX-epiloguePointer.startX;
+    const dy=event.clientY-epiloguePointer.startY;
+    if(Math.hypot(dx,dy)>5)epiloguePointer.moved=true;
+    epiloguePointer.lastX=event.clientX;
+    epiloguePointer.lastY=event.clientY;
+    if(epiloguePointer.moved)rotateEpilogueLamp(epiloguePointer.rotation.yaw+dx*.7,epiloguePointer.rotation.pitch+dy*.7);
+  });
+  function endEpiloguePointer(event){
+    if(!epiloguePointer||event.pointerId!==epiloguePointer.pointerId)return;
+    const moved=epiloguePointer.moved;
+    epiloguePointer=null;
+    if(moved){
+      epilogueClickSuppressed=true;
+      requestAnimationFrame(()=>{epilogueClickSuppressed=false;});
+    }
+  }
+  lampEpilogueHit?.addEventListener("pointerup",endEpiloguePointer);
+  lampEpilogueHit?.addEventListener("pointercancel",endEpiloguePointer);
+  lampEpilogueHit?.addEventListener("click",()=>{
+    if(epilogueClickSuppressed){epilogueClickSuppressed=false;return;}
+    setEpilogueLight(!lampEpilogue?.classList.contains("is-lit"));
+  });
+  lampEpilogueHit?.addEventListener("keydown",event=>{
+    if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key))return;
+    event.preventDefault();
+    const step=event.shiftKey?45:15;
+    let {yaw,pitch}=epilogueRotation;
+    if(event.key==="ArrowLeft")yaw-=step;
+    if(event.key==="ArrowRight")yaw+=step;
+    if(event.key==="ArrowUp")pitch-=step;
+    if(event.key==="ArrowDown")pitch+=step;
+    rotateEpilogueLamp(yaw,pitch);
+  });
 
   function lampCenter(){
     if(!stage||!lampObject)return null;
@@ -253,6 +341,32 @@
     lampViewer.addEventListener("load",()=>setLampReady(true));
     lampViewer.addEventListener("error",()=>setLampReady(false));
     if(lampViewer.model)setLampReady(true);
+  }
+
+  if(lampEpilogue&&lampEpilogueViewer){
+    lampEpilogueViewer.addEventListener("load",()=>lampEpilogue.classList.add("is-model-ready"));
+    lampEpilogueViewer.addEventListener("error",()=>{
+      lampEpilogue.classList.add("is-model-error");
+      if(lampEpilogueStatus)lampEpilogueStatus.textContent="O modelo do abajur não carregou. Recarregue a página para tentar novamente.";
+    });
+    if(lampEpilogueViewer.model)lampEpilogue.classList.add("is-model-ready");
+    if("IntersectionObserver" in window){
+      const epilogueObserver=new IntersectionObserver(entries=>{
+        const visible=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=.3);
+        root.classList.toggle("lamp-epilogue-visible",visible);
+        syncEpilogueTheme();
+      },{threshold:[0,.3,.6]});
+      epilogueObserver.observe(lampEpilogue);
+    }else{
+      const updateEpilogueVisibility=()=>{
+        const bounds=lampEpilogue.getBoundingClientRect();
+        const visible=bounds.top<innerHeight*.7&&bounds.bottom>innerHeight*.3;
+        root.classList.toggle("lamp-epilogue-visible",visible);
+        syncEpilogueTheme();
+      };
+      window.addEventListener("scroll",updateEpilogueVisibility,{passive:true});
+      updateEpilogueVisibility();
+    }
   }
 
   applyMotionMode();
